@@ -1,0 +1,35 @@
+# Evaluation configuration
+eval:
+  # Retrieval
+  k: 5                        # number of chunks to retrieve
+  chunk_size: 500             # tokens per chunk
+  chunk_overlap: 50           # overlap between chunks
+
+  # Models (must match deployment names in .env)
+  chat_model: gpt-4o-mini
+  embed_model: text-embedding-3-small
+  judge_model: gpt-4o-mini    # LLM-as-a-judge for RAGAS
+
+  # Evaluation sample sizes
+  full_n_turns: null          # null = all turns in conversations.jsonl
+  smoke_n_turns: 20
+  smoke_strategies: [S0, S2]  # strategies to run in CI smoke mode
+
+  # Statistics
+  bootstrap_n: 10000
+  random_seed: 42
+
+  # Temperature (must be 0 for reproducibility)
+  temperature: 0
+
+  # Cost guardrail: refuse to run if estimated cost exceeds this (USD)
+  max_cost_usd: 15.0
+
+  # RAGAS metrics to compute
+  metrics:
+    - faithfulness
+    - context_precision
+    - context_recall
+
+  # Additional judge-free metric
+  retrieval_hit_rate: true

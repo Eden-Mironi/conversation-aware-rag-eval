@@ -1,0 +1,52 @@
+name: Full evaluation (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      strategies:
+        description: "Comma-separated strategy IDs to run (default: all)"
+        required: false
+        default: "S0,S1,S2,S3,S4,S5"
+
+jobs:
+  full-eval:
+    name: Full evaluation + statistics
+    runs-on: ubuntu-latest
+    env:
+      AZURE_OPENAI_ENDPOINT: ${{ secrets.AZURE_OPENAI_ENDPOINT }}
+      AZURE_OPENAI_API_KEY: ${{ secrets.AZURE_OPENAI_API_KEY }}
+      AZURE_OPENAI_API_VERSION: ${{ secrets.AZURE_OPENAI_API_VERSION }}
+      AZURE_CHAT_DEPLOYMENT: ${{ secrets.AZURE_CHAT_DEPLOYMENT }}
+      AZURE_EMBED_DEPLOYMENT: ${{ secrets.AZURE_EMBED_DEPLOYMENT }}
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+      MLFLOW_TRACKING_URI: databricks
+      MLFLOW_EXPERIMENT_NAME: ${{ secrets.MLFLOW_EXPERIMENT_NAME }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -e ".[dev]"
+      - name: Restore LLM cache
+        uses: actions/cache@v4
+        with:
+          path: .llm_cache
+          key: llm-cache-full-${{ hashFiles('eval_data/conversations.jsonl') }}
+          restore-keys: llm-cache-
+      - name: Run full evaluation (auto-confirm)
+        run: |
+          echo "y" | python -m carag.evaluate --mode full --force
+      - name: Run statistics
+        run: python -m carag.stats
+      - name: Upload results
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: docs/results/
+      - name: Save LLM cache
+        uses: actions/cache/save@v4
+        with:
+          path: .llm_cache
+          key: llm-cache-full-${{ hashFiles('eval_data/conversations.jsonl') }}

@@ -1,0 +1,49 @@
+# Secrets
+.env
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+dist/
+build/
+*.egg-info/
+.eggs/
+
+# Data and artifacts (large files; committed selectively)
+data/raw/
+data/delta_export/
+data/faiss_index/
+.llm_cache/
+
+# Eval draft (generated, not committed)
+eval_data/draft/
+
+# MLflow local
+mlruns/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Test / coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Docker
+.docker/

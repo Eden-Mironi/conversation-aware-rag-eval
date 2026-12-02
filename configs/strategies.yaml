@@ -1,0 +1,72 @@
+# Strategy configurations for S0–S5
+# Each strategy must expose: id, name, description, retriever_type, context_type
+
+strategies:
+  S0:
+    id: S0
+    name: last_question_only
+    description: "Baseline: retrieve with the latest user message only, ignore history"
+    retriever_type: simple
+    context_type: full_history
+    rewrite: false
+    hyde: false
+    multi_query: false
+    summary_memory: false
+
+  S1:
+    id: S1
+    name: naive_concatenation
+    description: "Retrieve with the full conversation history joined into one query"
+    retriever_type: concatenation
+    context_type: full_history
+    rewrite: false
+    hyde: false
+    multi_query: false
+    summary_memory: false
+
+  S2:
+    id: S2
+    name: standalone_rewrite
+    description: "LLM rewrites the follow-up into a self-contained question, then retrieves"
+    retriever_type: rewrite
+    context_type: full_history
+    rewrite: true
+    hyde: false
+    multi_query: false
+    summary_memory: false
+
+  S3:
+    id: S3
+    name: rewrite_hyde
+    description: "Rewrite + HyDE: generate a hypothetical answer and retrieve with that"
+    retriever_type: rewrite_hyde
+    context_type: full_history
+    rewrite: true
+    hyde: true
+    multi_query: false
+    summary_memory: false
+
+  S4:
+    id: S4
+    name: rewrite_multi_query
+    description: "Rewrite + 3 paraphrases, retrieve for each, fuse with reciprocal rank fusion"
+    retriever_type: rewrite_multi_query
+    context_type: full_history
+    rewrite: true
+    hyde: false
+    multi_query: true
+    n_paraphrases: 3
+    summary_memory: false
+
+  S5:
+    id: S5
+    name: best_retrieval_summary_memory
+    description: "Winner of S0–S4 for retrieval + summary memory for generation"
+    retriever_type: __winner__   # replaced after phase 5 stats
+    context_type: summary_memory
+    rewrite: true
+    hyde: false
+    multi_query: false
+    summary_memory: true
+    summary_max_tokens: 300
+    recent_turns_kept: 2
