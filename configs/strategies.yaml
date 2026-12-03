@@ -62,7 +62,7 @@ strategies:
     id: S5
     name: best_retrieval_summary_memory
     description: "Winner of S0–S4 for retrieval + summary memory for generation"
-    retriever_type: S1   # winner from phase 5 stats (most significant wins, best faithfulness)
+    retriever_type: S2   # winner from phase 5 stats (highest faithfulness, significant ctx_precision + hit_rate)
     context_type: summary_memory
     rewrite: true
     hyde: false

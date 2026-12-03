@@ -42,14 +42,14 @@ Evaluated on 120 follow-up turns across 60 conversations (W3C accessibility corp
 
 | Strategy | Faithfulness | Context Precision | Context Recall | Hit Rate |
 |----------|:-----------:|:-----------------:|:--------------:|:--------:|
-| S0 — baseline | 0.809 | 0.715 | 0.801 | 0.267 |
-| S1 — naive concatenation | **0.862** | **0.926** | 0.919 | 0.550 |
-| S2 — standalone rewrite | 0.843 | 0.915 | 0.926 | 0.575 |
-| S3 — rewrite + HyDE | 0.832 | 0.923 | 0.859 | 0.492 |
-| S4 — rewrite + multi-query | 0.853 | 0.909 | 0.925 | **0.583** |
-| S5 — best + summary memory | 0.846 | 0.918 | **0.933** | 0.575 |
+| S0 — baseline | 0.814 | 0.716 | 0.804 | 0.267 |
+| S1 — naive concatenation | 0.854 | 0.918 | 0.929 | 0.550 |
+| S2 — standalone rewrite | **0.862** | **0.914** | 0.921 | 0.575 |
+| S3 — rewrite + HyDE | 0.845 | 0.919 | 0.892 | 0.492 |
+| S4 — rewrite + multi-query | 0.855 | 0.908 | 0.921 | **0.583** |
+| S5 — best + summary memory | 0.858 | 0.914 | **0.921** | 0.575 |
 
-**Winner: S1** — 4 metrics significantly better than baseline after Holm correction (Δ hit_rate = +0.28, 95% CI [+0.18, +0.39], p < 0.001). S5 uses S1 as its retrieval backbone.
+**Winner: S2** (standalone rewrite) — highest faithfulness (0.862); significantly better than baseline on context_precision (Δ=+0.198, 95% CI [+0.133, +0.265], p<0.001) and retrieval hit rate (Δ=+0.308, 95% CI [+0.200, +0.417], p<0.001) after Holm correction. S5 uses S2 as its retrieval backbone.
 
 ![Comparison plot](docs/results/comparison_plot.png)
 
