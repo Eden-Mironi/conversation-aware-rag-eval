@@ -19,10 +19,14 @@ import time
 from pathlib import Path
 from typing import Any
 
+import nest_asyncio
 import mlflow
 import numpy as np
 import pandas as pd
 from tqdm import tqdm
+
+# Prevent asyncio.run() inside RAGAS from closing the shared event loop
+nest_asyncio.apply()
 
 REPO_ROOT = Path(__file__).parent.parent.parent
 
@@ -144,14 +148,6 @@ def run_ragas_on_turn(
     """Run RAGAS faithfulness, context_precision, context_recall on one turn."""
     import warnings
     try:
-        import asyncio
-        try:
-            loop = asyncio.get_event_loop()
-            if loop.is_closed():
-                asyncio.set_event_loop(asyncio.new_event_loop())
-        except RuntimeError:
-            asyncio.set_event_loop(asyncio.new_event_loop())
-
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             from ragas import evaluate as ragas_evaluate
