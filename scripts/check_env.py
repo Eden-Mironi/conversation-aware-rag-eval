@@ -67,17 +67,15 @@ def check_env_vars() -> bool:
 
 
 def check_foundry() -> bool:
-    console.print("\n[bold]Checking Microsoft Foundry (Azure OpenAI)…[/bold]")
+    console.print("\n[bold]Checking Microsoft Foundry endpoint…[/bold]")
     try:
-        from openai import AzureOpenAI
-        client = AzureOpenAI(
-            azure_endpoint=os.environ["AZURE_OPENAI_ENDPOINT"],
+        from openai import OpenAI
+        client = OpenAI(
+            base_url=os.environ["AZURE_OPENAI_ENDPOINT"],
             api_key=os.environ["AZURE_OPENAI_API_KEY"],
-            api_version=os.environ.get("AZURE_OPENAI_API_VERSION", "2024-12-01-preview"),
         )
-        # Cheapest possible call: list models
         response = client.models.list()
-        console.print(f"  {PASS} Connected. Available deployments listed.")
+        console.print(f"  {PASS} Connected to Foundry endpoint.")
         return True
     except Exception as e:
         console.print(f"  {FAIL} {e}")
@@ -87,13 +85,12 @@ def check_foundry() -> bool:
 def check_chat_deployment() -> bool:
     console.print("\n[bold]Checking chat deployment…[/bold]")
     try:
-        from openai import AzureOpenAI
-        client = AzureOpenAI(
-            azure_endpoint=os.environ["AZURE_OPENAI_ENDPOINT"],
+        from openai import OpenAI
+        client = OpenAI(
+            base_url=os.environ["AZURE_OPENAI_ENDPOINT"],
             api_key=os.environ["AZURE_OPENAI_API_KEY"],
-            api_version=os.environ.get("AZURE_OPENAI_API_VERSION", "2024-12-01-preview"),
         )
-        deployment = os.environ.get("AZURE_CHAT_DEPLOYMENT", "gpt-4o-mini")
+        deployment = os.environ.get("AZURE_CHAT_DEPLOYMENT", "gpt-4.1-mini")
         resp = client.chat.completions.create(
             model=deployment,
             messages=[{"role": "user", "content": "Say 'ok' and nothing else."}],
@@ -110,11 +107,10 @@ def check_chat_deployment() -> bool:
 def check_embed_deployment() -> bool:
     console.print("\n[bold]Checking embedding deployment…[/bold]")
     try:
-        from openai import AzureOpenAI
-        client = AzureOpenAI(
-            azure_endpoint=os.environ["AZURE_OPENAI_ENDPOINT"],
+        from openai import OpenAI
+        client = OpenAI(
+            base_url=os.environ["AZURE_OPENAI_ENDPOINT"],
             api_key=os.environ["AZURE_OPENAI_API_KEY"],
-            api_version=os.environ.get("AZURE_OPENAI_API_VERSION", "2024-12-01-preview"),
         )
         deployment = os.environ.get("AZURE_EMBED_DEPLOYMENT", "text-embedding-3-small")
         resp = client.embeddings.create(

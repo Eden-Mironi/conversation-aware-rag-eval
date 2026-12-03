@@ -2,7 +2,7 @@
         chat eval-smoke eval-full stats app test lint docker-build \
         docker-push clean
 
-PYTHON ?= python
+PYTHON ?= python3
 STRATEGY ?= S2
 RESULTS_DIR ?= docs/results
 

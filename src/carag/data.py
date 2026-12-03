@@ -4,11 +4,8 @@ from __future__ import annotations
 
 import hashlib
 import json
-import pickle
 from pathlib import Path
-from typing import Any
 
-import numpy as np
 from deltalake import DeltaTable
 from langchain_community.vectorstores import FAISS
 from langchain_core.documents import Document
@@ -19,10 +16,28 @@ from carag.llm import get_embeddings
 
 
 def load_silver_table(delta_dir: Path | None = None) -> tuple[list[dict], int]:
-    """Return (rows, delta_version) from the silver Delta export."""
+    """Return (rows, delta_version) from the silver Delta export.
+
+    Supports two formats:
+    - A Delta table directory (preferred): read with deltalake
+    - A CSV file named silver_chunks.csv in the export dir (fallback)
+    """
+    import pandas as pd
+
     s = get_settings()
-    delta_path = str(delta_dir or s.delta_export_dir)
-    dt = DeltaTable(delta_path)
+    export_dir = Path(delta_dir or s.delta_export_dir)
+
+    # CSV fallback (exported from Databricks SQL API)
+    csv_path = export_dir / "silver_chunks.csv"
+    if csv_path.exists() and not (export_dir / "_delta_log").exists():
+        df = pd.read_csv(csv_path)
+        rows = df.to_dict(orient="records")
+        version = 0  # version 0 from the ingestion run
+        print(f"[data] Loaded CSV export, {len(rows)} chunks (Delta version {version})")
+        return rows, version
+
+    # Delta table format
+    dt = DeltaTable(str(export_dir))
     version = dt.version()
     df = dt.to_pandas()
     rows = df.to_dict(orient="records")
@@ -54,12 +69,12 @@ def build_faiss_index(
         _, delta_version = load_silver_table(delta_dir)
 
     cache_key = _chunk_cache_key(rows)
-    index_file = index_dir / f"index_{cache_key}.pkl"
+    cache_subdir = index_dir / f"index_{cache_key}"
 
-    if index_file.exists() and not force_rebuild:
-        print(f"[data] Loading cached FAISS index from {index_file}")
-        with open(index_file, "rb") as f:
-            index = pickle.load(f)
+    if cache_subdir.exists() and not force_rebuild:
+        print(f"[data] Loading cached FAISS index from {cache_subdir}")
+        embeddings = get_embeddings()
+        index = FAISS.load_local(str(cache_subdir), embeddings, allow_dangerous_deserialization=True)
         return index, delta_version
 
     print(f"[data] Building FAISS index for {len(rows)} chunks…")
@@ -77,13 +92,30 @@ def build_faiss_index(
         for r in tqdm(rows, desc="Building docs")
     ]
 
-    # Embed in batches to stay within rate limits
-    batch_size = 100
+    # Embed in batches with retry/backoff for S0 rate limits
+    import time
+
+    batch_size = 50
     all_texts = [d.page_content for d in docs]
     all_embeddings: list[list[float]] = []
+    n_batches = (len(all_texts) + batch_size - 1) // batch_size
     for i in range(0, len(all_texts), batch_size):
         batch = all_texts[i : i + batch_size]
-        all_embeddings.extend(embeddings.embed_documents(batch))
+        batch_num = i // batch_size + 1
+        for attempt in range(6):
+            try:
+                all_embeddings.extend(embeddings.embed_documents(batch))
+                print(f"[data] Embedded batch {batch_num}/{n_batches}")
+                break
+            except Exception as e:
+                if "429" in str(e) or "rate" in str(e).lower():
+                    wait = min(60 * (attempt + 1), 120)
+                    print(f"[data] Rate limit on batch {batch_num}, waiting {wait}s…")
+                    time.sleep(wait)
+                else:
+                    raise
+        else:
+            raise RuntimeError(f"Embedding batch {batch_num} failed after 6 attempts")
 
     index = FAISS.from_embeddings(
         text_embeddings=list(zip(all_texts, all_embeddings)),
@@ -91,8 +123,8 @@ def build_faiss_index(
         metadatas=[d.metadata for d in docs],
     )
 
-    with open(index_file, "wb") as f:
-        pickle.dump(index, f)
-    print(f"[data] FAISS index cached to {index_file}")
+    cache_subdir.mkdir(parents=True, exist_ok=True)
+    index.save_local(str(cache_subdir))
+    print(f"[data] FAISS index saved to {cache_subdir}")
 
     return index, delta_version

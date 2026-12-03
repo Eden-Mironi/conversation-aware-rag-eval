@@ -6,9 +6,9 @@ eval:
   chunk_overlap: 50           # overlap between chunks
 
   # Models (must match deployment names in .env)
-  chat_model: gpt-4o-mini
+  chat_model: gpt-4.1-mini
   embed_model: text-embedding-3-small
-  judge_model: gpt-4o-mini    # LLM-as-a-judge for RAGAS
+  judge_model: gpt-4.1-mini   # LLM-as-a-judge for RAGAS
 
   # Evaluation sample sizes
   full_n_turns: null          # null = all turns in conversations.jsonl
