@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_community.vectorstores import FAISS
 from langchain_core.documents import Document
 from langchain_core.language_models import BaseChatModel
+from langchain_core.messages import HumanMessage, SystemMessage
 
 from carag.strategies.base import BaseStrategy, RetrievalResult
 from carag.strategies.s2_rewrite import rewrite_query
@@ -22,13 +22,11 @@ def generate_paraphrases(question: str, llm: BaseChatModel, n: int = 3) -> list[
         HumanMessage(content=f"Question: {question}"),
     ]
     result = llm.invoke(messages)
-    lines = [l.strip() for l in result.content.strip().split("\n") if l.strip()]
+    lines = [ln.strip() for ln in result.content.strip().split("\n") if ln.strip()]
     return lines[:n]
 
 
-def reciprocal_rank_fusion(
-    ranked_lists: list[list[Document]], k: int = 60
-) -> list[Document]:
+def reciprocal_rank_fusion(ranked_lists: list[list[Document]], k: int = 60) -> list[Document]:
     """Fuse multiple ranked document lists using RRF (k=60 is the standard default)."""
     scores: dict[str, float] = {}
     doc_map: dict[str, Document] = {}
@@ -63,9 +61,7 @@ class S4RewriteMultiQuery(BaseStrategy):
         all_queries = [rewritten] + paraphrases
 
         # Retrieve top-k for each query variant
-        ranked_lists = [
-            index.similarity_search(q, k=self.k) for q in all_queries
-        ]
+        ranked_lists = [index.similarity_search(q, k=self.k) for q in all_queries]
 
         fused = reciprocal_rank_fusion(ranked_lists)[: self.k]
         return RetrievalResult(query=rewritten, docs=fused)

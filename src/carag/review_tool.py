@@ -28,6 +28,7 @@ st.caption("Review drafted evaluation turns. Accept, edit, or delete each one.")
 
 # ── Load data ─────────────────────────────────────────────────────────────────
 
+
 @st.cache_data
 def load_draft() -> list[dict]:
     if not DRAFT_PATH.exists():
@@ -70,6 +71,7 @@ def save_accepted(accepted_turns: list[dict]) -> None:
 
 # ── Flatten turns ─────────────────────────────────────────────────────────────
 
+
 def get_all_follow_up_turns(convs: list[dict]) -> list[dict]:
     turns = []
     for conv in convs:
@@ -91,8 +93,12 @@ progress = load_progress()
 reviewed = progress.get("reviewed", {})
 accepted_turns = progress.get("accepted", [])
 
+
 # Find next unreviewed turn
-turn_key = lambda t: f"{t['conv_id']}_{t['turn_index']}"
+def turn_key(t):
+    return f"{t['conv_id']}_{t['turn_index']}"
+
+
 unreviewed = [t for t in all_turns if turn_key(t) not in reviewed]
 
 # Stats
@@ -132,11 +138,14 @@ with col1:
 
     # Editable fields
     question = st.text_area("Follow-up question", value=current.get("question", ""), height=80)
-    gold_rewrite = st.text_area("Gold standalone rewrite", value=current.get("gold_rewrite", ""), height=80)
-    reference = st.text_area("Reference answer", value=current.get("reference_answer", ""), height=100)
+    gold_rewrite = st.text_area(
+        "Gold standalone rewrite", value=current.get("gold_rewrite", ""), height=80
+    )
+    reference = st.text_area(
+        "Reference answer", value=current.get("reference_answer", ""), height=100
+    )
     gold_ids_raw = st.text_input(
-        "Gold chunk IDs (comma-separated)",
-        value=", ".join(current.get("gold_chunk_ids", []))
+        "Gold chunk IDs (comma-separated)", value=", ".join(current.get("gold_chunk_ids", []))
     )
 
 with col2:

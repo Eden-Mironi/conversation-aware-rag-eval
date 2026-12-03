@@ -11,17 +11,14 @@ Silver schema: chunk_id, url, section_title, text, n_tokens, source_doc_hash
 # ---------------------------------------------------------------------------
 # CONFIGURATION — edit these for your Databricks workspace
 # ---------------------------------------------------------------------------
-VOLUME_PATH = "/Volumes/main/carag/raw_docs"       # where you uploaded data/raw/
+VOLUME_PATH = "/Volumes/main/carag/raw_docs"  # where you uploaded data/raw/
 BRONZE_TABLE = "main.carag.bronze_docs"
 SILVER_TABLE = "main.carag.silver_chunks"
 CHUNK_SIZE_TOKENS = 500
 CHUNK_OVERLAP_TOKENS = 50
 # ---------------------------------------------------------------------------
 
-import hashlib
-import json
 import re
-from datetime import datetime
 
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
@@ -29,14 +26,13 @@ from pyspark.sql.types import (
     ArrayType,
     LongType,
     StringType,
-    StructField,
-    StructType,
 )
 
 spark = SparkSession.builder.getOrCreate()
 
 
 # ── Tokenisation helper (approximate, tiktoken not available on cluster) ──────
+
 
 def approx_tokens(text: str) -> int:
     """Approximate token count: ~4 chars/token is a rough heuristic."""
@@ -80,6 +76,7 @@ def chunk_text(text: str, chunk_size: int, overlap: int) -> list[str]:
 
 # ── UDFs ──────────────────────────────────────────────────────────────────────
 
+
 @F.udf(StringType())
 def udf_clean_html(raw_html):
     return clean_html(raw_html or "")
@@ -101,6 +98,7 @@ def udf_approx_tokens(text):
 
 
 # ── Bronze ────────────────────────────────────────────────────────────────────
+
 
 def ingest_bronze():
     print(f"[bronze] Reading raw JSON from {VOLUME_PATH}")
@@ -132,6 +130,7 @@ def ingest_bronze():
 
 # ── Silver ────────────────────────────────────────────────────────────────────
 
+
 def ingest_silver():
     print(f"[silver] Reading from {BRONZE_TABLE}")
     bronze_df = spark.read.table(BRONZE_TABLE)
@@ -155,9 +154,7 @@ def ingest_silver():
 
     # Add chunk_id and token count
     silver_df = chunked_df.select(
-        F.concat_ws(
-            "_", F.col("doc_hash"), F.col("chunk_index").cast("string")
-        ).alias("chunk_id"),
+        F.concat_ws("_", F.col("doc_hash"), F.col("chunk_index").cast("string")).alias("chunk_id"),
         F.col("url"),
         F.col("section_title"),
         F.col("text"),
@@ -183,4 +180,4 @@ if __name__ == "__main__":
     bronze_version = ingest_bronze()
     silver_version = ingest_silver()
     print(f"\n[done] Bronze v{bronze_version}, Silver v{silver_version}")
-    print(f"[done] Record these versions in your MLflow runs for reproducibility.")
+    print("[done] Record these versions in your MLflow runs for reproducibility.")

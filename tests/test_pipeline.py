@@ -2,10 +2,9 @@
 
 from __future__ import annotations
 
-import pytest
 from langchain_core.messages import AIMessage
 
-from carag.pipeline import run_turn, run_conversation, format_docs
+from carag.pipeline import format_docs, run_conversation, run_turn
 from carag.strategies import S0LastQuestion
 
 

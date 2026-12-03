@@ -14,7 +14,6 @@ from carag.strategies import (
     S5SummaryMemory,
     get_strategy,
 )
-from carag.strategies.base import RetrievalResult
 
 
 class TestS0LastQuestion:
@@ -59,7 +58,9 @@ class TestS1Concatenation:
 class TestS2StandaloneRewrite:
     def test_retrieve_calls_llm_for_rewrite(self, mock_llm, mock_index, sample_history):
         index, docs = mock_index
-        mock_llm.invoke.return_value = AIMessage(content="What are the requirements for image alt text in WCAG 2.1?")
+        mock_llm.invoke.return_value = AIMessage(
+            content="What are the requirements for image alt text in WCAG 2.1?"
+        )
         s = S2StandaloneRewrite(k=2)
         result = s.retrieve(sample_history, "What about images?", index, mock_llm)
         assert mock_llm.invoke.called
@@ -80,7 +81,9 @@ class TestS3RewriteHyDE:
         # First call: rewrite; second call: hypothetical answer
         mock_llm.invoke.side_effect = [
             AIMessage(content="What is alt text in WCAG?"),
-            AIMessage(content="Alt text is a text alternative for images. WCAG SC 1.1.1 requires it."),
+            AIMessage(
+                content="Alt text is a text alternative for images. WCAG SC 1.1.1 requires it."
+            ),
         ]
         s = S3RewriteHyDE(k=2)
         result = s.retrieve(sample_history, "What about images?", index, mock_llm)
@@ -92,7 +95,7 @@ class TestS3RewriteHyDE:
         index, docs = mock_index
         mock_llm.invoke.return_value = AIMessage(content="Hypothetical answer about alt text.")
         s = S3RewriteHyDE(k=2)
-        result = s.retrieve([], "What is alt text?", index, mock_llm)
+        s.retrieve([], "What is alt text?", index, mock_llm)
         # No rewrite (no history), one HyDE call
         assert mock_llm.invoke.call_count == 1
 
@@ -102,17 +105,21 @@ class TestS4RewriteMultiQuery:
         index, docs = mock_index
         mock_llm.invoke.side_effect = [
             AIMessage(content="What is WCAG alt text requirement?"),  # rewrite
-            AIMessage(content="Alt text requirements WCAG\nImage description WCAG\nNon-text content WCAG"),  # paraphrases
+            AIMessage(
+                content="Alt text requirements WCAG\nImage description WCAG\nNon-text content WCAG"
+            ),  # paraphrases
         ]
         s = S4RewriteMultiQuery(k=2, n_paraphrases=3)
-        result = s.retrieve(sample_history, "What about images?", index, mock_llm)
+        s.retrieve(sample_history, "What about images?", index, mock_llm)
         assert mock_llm.invoke.call_count == 2
         # Should have called similarity_search multiple times (1 rewrite + 3 paraphrases)
         assert index.similarity_search.call_count == 4
 
     def test_reciprocal_rank_fusion(self):
-        from carag.strategies.s4_multi_query import reciprocal_rank_fusion
         from langchain_core.documents import Document
+
+        from carag.strategies.s4_multi_query import reciprocal_rank_fusion
+
         d1 = Document(page_content="A", metadata={"chunk_id": "c1"})
         d2 = Document(page_content="B", metadata={"chunk_id": "c2"})
         d3 = Document(page_content="C", metadata={"chunk_id": "c3"})
@@ -126,7 +133,9 @@ class TestS4RewriteMultiQuery:
 class TestS5SummaryMemory:
     def test_build_generation_context_with_long_history(self, mock_llm, mock_index):
         index, docs = mock_index
-        mock_llm.invoke.return_value = AIMessage(content="Summary of earlier discussion about WCAG.")
+        mock_llm.invoke.return_value = AIMessage(
+            content="Summary of earlier discussion about WCAG."
+        )
         s = S5SummaryMemory(k=2, summary_max_tokens=100, recent_turns_kept=2)
         long_history = [
             ("human", "What is WCAG?"),
@@ -143,7 +152,7 @@ class TestS5SummaryMemory:
         index, docs = mock_index
         s = S5SummaryMemory(k=2, summary_max_tokens=100, recent_turns_kept=2)
         short_history = [("human", "What is WCAG?"), ("assistant", "It is a standard.")]
-        ctx = s.build_generation_context(short_history, "Tell more", docs, mock_llm)
+        s.build_generation_context(short_history, "Tell more", docs, mock_llm)
         # Short history: should not call LLM for summarization
         mock_llm.invoke.assert_not_called()
 

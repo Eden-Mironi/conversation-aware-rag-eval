@@ -16,6 +16,7 @@ REPO_ROOT = Path(__file__).parent.parent
 
 try:
     from dotenv import load_dotenv
+
     load_dotenv(REPO_ROOT / ".env")
 except ImportError:
     print("[warn] python-dotenv not installed; reading env directly")
@@ -70,11 +71,12 @@ def check_foundry() -> bool:
     console.print("\n[bold]Checking Microsoft Foundry endpoint…[/bold]")
     try:
         from openai import OpenAI
+
         client = OpenAI(
             base_url=os.environ["AZURE_OPENAI_ENDPOINT"],
             api_key=os.environ["AZURE_OPENAI_API_KEY"],
         )
-        response = client.models.list()
+        client.models.list()
         console.print(f"  {PASS} Connected to Foundry endpoint.")
         return True
     except Exception as e:
@@ -86,6 +88,7 @@ def check_chat_deployment() -> bool:
     console.print("\n[bold]Checking chat deployment…[/bold]")
     try:
         from openai import OpenAI
+
         client = OpenAI(
             base_url=os.environ["AZURE_OPENAI_ENDPOINT"],
             api_key=os.environ["AZURE_OPENAI_API_KEY"],
@@ -97,7 +100,9 @@ def check_chat_deployment() -> bool:
             max_tokens=5,
             temperature=0,
         )
-        console.print(f"  {PASS} Chat deployment '{deployment}' responded: {resp.choices[0].message.content!r}")
+        console.print(
+            f"  {PASS} Chat deployment '{deployment}' responded: {resp.choices[0].message.content!r}"
+        )
         return True
     except Exception as e:
         console.print(f"  {FAIL} Chat deployment: {e}")
@@ -108,6 +113,7 @@ def check_embed_deployment() -> bool:
     console.print("\n[bold]Checking embedding deployment…[/bold]")
     try:
         from openai import OpenAI
+
         client = OpenAI(
             base_url=os.environ["AZURE_OPENAI_ENDPOINT"],
             api_key=os.environ["AZURE_OPENAI_API_KEY"],
@@ -134,6 +140,7 @@ def check_databricks() -> bool:
         return True  # not blocking for initial setup
     try:
         import requests as req
+
         resp = req.get(
             f"{host}/api/2.0/clusters/list",
             headers={"Authorization": f"Bearer {token}"},
@@ -169,10 +176,14 @@ def main():
         console.print("[bold green]All checks passed. Ready to start![/bold green]")
         sys.exit(0)
     elif all_critical_ok:
-        console.print("[bold yellow]Foundry checks passed. Set Databricks credentials when ready.[/bold yellow]")
+        console.print(
+            "[bold yellow]Foundry checks passed. Set Databricks credentials when ready.[/bold yellow]"
+        )
         sys.exit(0)
     else:
-        console.print("[bold red]Some checks failed. Fix the issues above before proceeding.[/bold red]")
+        console.print(
+            "[bold red]Some checks failed. Fix the issues above before proceeding.[/bold red]"
+        )
         sys.exit(1)
 
 

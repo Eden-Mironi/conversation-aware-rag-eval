@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import numpy as np
-import pytest
 
 from carag.stats import (
     holm_correction,
@@ -51,7 +50,7 @@ def test_holm_correction_monotone():
     adjusted = holm_correction(p_values)
     assert len(adjusted) == len(p_values)
     # All adjusted p-values should be >= original
-    for p, adj in zip(p_values, adjusted):
+    for p, adj in zip(p_values, adjusted, strict=False):
         assert adj >= p - 1e-10
     # All should be <= 1.0
     assert all(adj <= 1.0 for adj in adjusted)

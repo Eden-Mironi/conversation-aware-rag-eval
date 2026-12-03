@@ -9,14 +9,12 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import json
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import mlflow
 import numpy as np
 import pandas as pd
-from scipy import stats
 
 REPO_ROOT = Path(__file__).parent.parent.parent
 RESULTS_DIR = REPO_ROOT / "docs" / "results"
@@ -29,15 +27,14 @@ RNG_SEED = 42
 
 # ── Data loading ──────────────────────────────────────────────────────────────
 
+
 def load_per_turn_csvs(results_dir: Path) -> dict[str, pd.DataFrame]:
     dfs = {}
     for path in sorted(results_dir.glob("per_turn_S*.csv")):
         strategy_id = path.stem.replace("per_turn_", "")
         dfs[strategy_id] = pd.read_csv(path)
     if not dfs:
-        raise FileNotFoundError(
-            f"No per_turn_*.csv found in {results_dir}. Run evaluate.py first."
-        )
+        raise FileNotFoundError(f"No per_turn_*.csv found in {results_dir}. Run evaluate.py first.")
     return dfs
 
 
@@ -48,6 +45,7 @@ def to_conversation_level(df: pd.DataFrame, metric: str) -> dict[str, np.ndarray
 
 
 # ── Bootstrap ─────────────────────────────────────────────────────────────────
+
 
 def paired_bootstrap_ci(
     a_scores: np.ndarray,
@@ -80,6 +78,7 @@ def paired_bootstrap_ci(
 
 # ── Permutation test ──────────────────────────────────────────────────────────
 
+
 def paired_permutation_pvalue(
     a_scores: np.ndarray,
     b_scores: np.ndarray,
@@ -105,6 +104,7 @@ def paired_permutation_pvalue(
 
 # ── Holm correction ───────────────────────────────────────────────────────────
 
+
 def holm_correction(p_values: list[float]) -> list[float]:
     """Holm-Bonferroni correction. Returns adjusted p-values in original order."""
     n = len(p_values)
@@ -119,6 +119,7 @@ def holm_correction(p_values: list[float]) -> list[float]:
 
 
 # ── Main analysis ─────────────────────────────────────────────────────────────
+
 
 def run_analysis(results_dir: Path = RESULTS_DIR) -> dict:
     dfs = load_per_turn_csvs(results_dir)
@@ -149,14 +150,16 @@ def run_analysis(results_dir: Path = RESULTS_DIR) -> dict:
             obs, ci_lo, ci_hi = paired_bootstrap_ci(a, b)
             p_val = paired_permutation_pvalue(a, b)
 
-            rows.append({
-                "strategy": strat,
-                "metric": metric,
-                "mean_diff": obs,
-                "ci_lower": ci_lo,
-                "ci_upper": ci_hi,
-                "p_value_raw": p_val,
-            })
+            rows.append(
+                {
+                    "strategy": strat,
+                    "metric": metric,
+                    "mean_diff": obs,
+                    "ci_lower": ci_lo,
+                    "ci_upper": ci_hi,
+                    "p_value_raw": p_val,
+                }
+            )
             raw_p_values.append(p_val)
             comparisons.append((strat, metric))
 
@@ -184,7 +187,6 @@ def _pick_winner(result_df: pd.DataFrame, dfs: dict, metrics: list[str]) -> str:
     - must be significantly better than baseline on at least one metric
     - ranked by number of significant wins, then mean faithfulness
     """
-    candidate_metrics = ["context_recall", "context_precision", "faithfulness"]
     retrieval_strategies = [s for s in dfs if s not in ("S0", "S5")]
 
     scores = {}
@@ -200,11 +202,14 @@ def _pick_winner(result_df: pd.DataFrame, dfs: dict, metrics: list[str]) -> str:
         return "S0"
 
     winner = max(scores, key=lambda s: scores[s])
-    print(f"[stats] Winner: {winner} (significant wins: {scores[winner][0]}, faithfulness: {scores[winner][1]:.3f})")
+    print(
+        f"[stats] Winner: {winner} (significant wins: {scores[winner][0]}, faithfulness: {scores[winner][1]:.3f})"
+    )
     return winner
 
 
 # ── Summary table ──────────────────────────────────────────────────────────────
+
 
 def write_summary_table(result_df: pd.DataFrame, winner: str, output_path: Path) -> None:
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -241,7 +246,11 @@ def write_summary_table(result_df: pd.DataFrame, winner: str, output_path: Path)
         )
     else:
         metrics_won = significant_rows[significant_rows["strategy"] == winner]["metric"].tolist()
-        best_row = significant_rows[significant_rows["strategy"] == winner].iloc[0] if not significant_rows[significant_rows["strategy"] == winner].empty else None
+        best_row = (
+            significant_rows[significant_rows["strategy"] == winner].iloc[0]
+            if not significant_rows[significant_rows["strategy"] == winner].empty
+            else None
+        )
         if best_row is not None:
             lines.append(
                 f"**{winner}** is the winning strategy. "
@@ -261,6 +270,7 @@ def write_summary_table(result_df: pd.DataFrame, winner: str, output_path: Path)
 
 # ── Plot ──────────────────────────────────────────────────────────────────────
 
+
 def plot_results(result_df: pd.DataFrame, output_path: Path) -> None:
     output_path.parent.mkdir(parents=True, exist_ok=True)
     metrics = result_df["metric"].unique()
@@ -271,7 +281,7 @@ def plot_results(result_df: pd.DataFrame, output_path: Path) -> None:
 
     colors = plt.cm.tab10.colors
 
-    for ax, metric in zip(axes, metrics):
+    for ax, metric in zip(axes, metrics, strict=False):
         sub = result_df[result_df["metric"] == metric].copy()
         sub = sub.sort_values("mean_diff", ascending=True)
         strategies = sub["strategy"].tolist()
@@ -281,13 +291,17 @@ def plot_results(result_df: pd.DataFrame, output_path: Path) -> None:
         hi = sub["ci_upper"].values - sub["mean_diff"].values
         xerr = np.array([lo, hi])
 
-        bar_colors = [
-            colors[1] if row["significant"] else colors[7]
-            for _, row in sub.iterrows()
-        ]
+        bar_colors = [colors[1] if row["significant"] else colors[7] for _, row in sub.iterrows()]
 
-        ax.barh(y, diffs, xerr=xerr, color=bar_colors, align="center", alpha=0.8,
-                error_kw={"elinewidth": 1.5, "capsize": 4})
+        ax.barh(
+            y,
+            diffs,
+            xerr=xerr,
+            color=bar_colors,
+            align="center",
+            alpha=0.8,
+            error_kw={"elinewidth": 1.5, "capsize": 4},
+        )
         ax.axvline(0, color="black", linewidth=0.8, linestyle="--")
         ax.set_yticks(y)
         ax.set_yticklabels(strategies)
@@ -296,8 +310,11 @@ def plot_results(result_df: pd.DataFrame, output_path: Path) -> None:
 
     # Legend
     from matplotlib.patches import Patch
-    handles = [Patch(color=colors[1], label="Significant (Holm)"),
-               Patch(color=colors[7], label="Not significant")]
+
+    handles = [
+        Patch(color=colors[1], label="Significant (Holm)"),
+        Patch(color=colors[7], label="Not significant"),
+    ]
     fig.legend(handles=handles, loc="upper center", ncol=2, bbox_to_anchor=(0.5, 0.02))
     plt.suptitle("Strategy comparison vs. S0 baseline (95% CI)", fontsize=13, y=1.02)
     plt.tight_layout()
@@ -308,8 +325,12 @@ def plot_results(result_df: pd.DataFrame, output_path: Path) -> None:
 
 # ── MLflow logging ────────────────────────────────────────────────────────────
 
-def log_stats_to_mlflow(result_df: pd.DataFrame, winner: str, summary_path: Path, plot_path: Path) -> None:
+
+def log_stats_to_mlflow(
+    result_df: pd.DataFrame, winner: str, summary_path: Path, plot_path: Path
+) -> None:
     from carag.config import get_settings
+
     s = get_settings()
     mlflow.set_tracking_uri(s.mlflow_tracking_uri)
     mlflow.set_experiment(s.mlflow_experiment_name)
@@ -333,6 +354,7 @@ def log_stats_to_mlflow(result_df: pd.DataFrame, winner: str, summary_path: Path
 
 
 # ── Entry point ───────────────────────────────────────────────────────────────
+
 
 def main():
     parser = argparse.ArgumentParser()

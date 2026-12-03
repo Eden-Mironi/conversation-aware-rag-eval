@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_community.vectorstores import FAISS
 from langchain_core.language_models import BaseChatModel
+from langchain_core.messages import HumanMessage, SystemMessage
 
 from carag.strategies.base import BaseStrategy, RetrievalResult
 
@@ -17,9 +17,7 @@ Output ONLY the rewritten question, nothing else."""
 def rewrite_query(history: list[tuple[str, str]], question: str, llm: BaseChatModel) -> str:
     if not history:
         return question
-    history_text = "\n".join(
-        f"{'User' if r == 'human' else 'Assistant'}: {c}" for r, c in history
-    )
+    history_text = "\n".join(f"{'User' if r == 'human' else 'Assistant'}: {c}" for r, c in history)
     messages = [
         SystemMessage(content=REWRITE_SYSTEM),
         HumanMessage(

@@ -2,13 +2,12 @@
 
 from __future__ import annotations
 
-from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_community.vectorstores import FAISS
 from langchain_core.documents import Document
 from langchain_core.language_models import BaseChatModel
+from langchain_core.messages import HumanMessage, SystemMessage
 
 from carag.strategies.base import BaseStrategy, RetrievalResult, _format_history
-from carag.strategies.s2_rewrite import rewrite_query
 
 SUMMARIZE_SYSTEM = """You are a conversation summarizer.
 Summarize the conversation below in {max_tokens} tokens or fewer.
@@ -22,10 +21,9 @@ _WINNER_RETRIEVAL = "S2"
 
 def _get_winner_retriever():
     """Import the winning retrieval strategy lazily to avoid circular imports."""
-    from carag.strategies import STRATEGY_REGISTRY
-
     # Read winner from config if set
     from carag.config import get_strategies_config
+    from carag.strategies import STRATEGY_REGISTRY
 
     cfg = get_strategies_config().get("S5", {})
     retriever_type = cfg.get("retriever_type", _WINNER_RETRIEVAL)
@@ -57,7 +55,9 @@ class S5SummaryMemory(BaseStrategy):
     strategy_id = "S5"
     strategy_name = "best_retrieval_summary_memory"
 
-    def __init__(self, k: int = 5, summary_max_tokens: int = 300, recent_turns_kept: int = 2, **kwargs):
+    def __init__(
+        self, k: int = 5, summary_max_tokens: int = 300, recent_turns_kept: int = 2, **kwargs
+    ):
         super().__init__(k=k)
         self.summary_max_tokens = summary_max_tokens
         self.recent_turns_kept = recent_turns_kept

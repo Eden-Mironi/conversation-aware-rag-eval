@@ -1,0 +1,31 @@
+eval:
+  bootstrap_n: 10000
+  chat_model: gpt-4.1-mini
+  chunk_overlap: 50
+  chunk_size: 500
+  embed_model: text-embedding-3-small
+  full_n_turns: null
+  judge_model: gpt-4.1-mini
+  k: 5
+  max_cost_usd: 15.0
+  metrics:
+  - faithfulness
+  - context_precision
+  - context_recall
+  random_seed: 42
+  retrieval_hit_rate: true
+  smoke_n_turns: 20
+  smoke_strategies:
+  - S0
+  - S2
+  temperature: 0
+strategy:
+  context_type: full_history
+  description: Retrieve with the full conversation history joined into one query
+  hyde: false
+  id: S1
+  multi_query: false
+  name: naive_concatenation
+  retriever_type: concatenation
+  rewrite: false
+  summary_memory: false

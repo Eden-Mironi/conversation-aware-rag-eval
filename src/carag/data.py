@@ -74,7 +74,9 @@ def build_faiss_index(
     if cache_subdir.exists() and not force_rebuild:
         print(f"[data] Loading cached FAISS index from {cache_subdir}")
         embeddings = get_embeddings()
-        index = FAISS.load_local(str(cache_subdir), embeddings, allow_dangerous_deserialization=True)
+        index = FAISS.load_local(
+            str(cache_subdir), embeddings, allow_dangerous_deserialization=True
+        )
         return index, delta_version
 
     print(f"[data] Building FAISS index for {len(rows)} chunks…")
@@ -118,7 +120,7 @@ def build_faiss_index(
             raise RuntimeError(f"Embedding batch {batch_num} failed after 6 attempts")
 
     index = FAISS.from_embeddings(
-        text_embeddings=list(zip(all_texts, all_embeddings)),
+        text_embeddings=list(zip(all_texts, all_embeddings, strict=False)),
         embedding=embeddings,
         metadatas=[d.metadata for d in docs],
     )

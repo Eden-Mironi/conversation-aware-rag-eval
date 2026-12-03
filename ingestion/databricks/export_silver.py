@@ -19,6 +19,7 @@ REPO_ROOT = Path(__file__).parent.parent.parent
 # Load .env
 try:
     from dotenv import load_dotenv
+
     load_dotenv(REPO_ROOT / ".env")
 except ImportError:
     pass
@@ -57,7 +58,7 @@ def main():
 
     # Construct the DBFS path for Unity Catalog managed tables
     # For Unity Catalog, the path is under /user/hive/warehouse/<catalog>.db/<schema>/<table>
-    dbfs_path = f"dbfs:/user/hive/warehouse/carag.db/silver_chunks"
+    dbfs_path = "dbfs:/user/hive/warehouse/carag.db/silver_chunks"
 
     print(f"[export] Copying from {dbfs_path}")
     print(f"[export] To: {LOCAL_EXPORT_DIR}")
@@ -67,16 +68,22 @@ def main():
     print("  Then update the dbfs_path in this script.")
     print()
 
-    run([
-        "databricks", "fs", "cp",
-        "--recursive",
-        "--overwrite",
-        dbfs_path,
-        str(LOCAL_EXPORT_DIR),
-    ])
+    run(
+        [
+            "databricks",
+            "fs",
+            "cp",
+            "--recursive",
+            "--overwrite",
+            dbfs_path,
+            str(LOCAL_EXPORT_DIR),
+        ]
+    )
 
     print(f"\n[export] Done. Delta table exported to {LOCAL_EXPORT_DIR}")
-    print("[export] Now run: python -c \"from carag.data import build_faiss_index; build_faiss_index()\"")
+    print(
+        '[export] Now run: python -c "from carag.data import build_faiss_index; build_faiss_index()"'
+    )
 
 
 if __name__ == "__main__":

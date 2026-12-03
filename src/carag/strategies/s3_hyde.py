@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_community.vectorstores import FAISS
 from langchain_core.language_models import BaseChatModel
+from langchain_core.messages import HumanMessage, SystemMessage
 
 from carag.strategies.base import BaseStrategy, RetrievalResult
 from carag.strategies.s2_rewrite import rewrite_query

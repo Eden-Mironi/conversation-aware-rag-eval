@@ -12,15 +12,12 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import os
 import subprocess
 import sys
-import time
 from pathlib import Path
-from typing import Any
 
-import nest_asyncio
 import mlflow
+import nest_asyncio
 import numpy as np
 import pandas as pd
 from tqdm import tqdm
@@ -33,6 +30,7 @@ REPO_ROOT = Path(__file__).parent.parent.parent
 # Load .env early
 try:
     from dotenv import load_dotenv
+
     load_dotenv(REPO_ROOT / ".env")
 except ImportError:
     pass
@@ -92,6 +90,7 @@ def print_cost_estimate(n_turns: int, n_strategies: int, max_cost: float) -> Non
 
 # ── Data loading ──────────────────────────────────────────────────────────────
 
+
 def load_eval_conversations(path: Path = EVAL_DATA_PATH) -> list[dict]:
     convs = []
     with open(path) as f:
@@ -108,15 +107,17 @@ def flatten_turns(conversations: list[dict]) -> list[dict]:
     for conv in conversations:
         for i, turn in enumerate(conv.get("turns", [])):
             if turn.get("type") == "follow_up":
-                turns.append({
-                    "conv_id": conv["conv_id"],
-                    "turn_index": i,
-                    "history": turn["history"],
-                    "question": turn["question"],
-                    "gold_rewrite": turn.get("gold_rewrite", ""),
-                    "reference_answer": turn["reference_answer"],
-                    "gold_chunk_ids": turn.get("gold_chunk_ids", []),
-                })
+                turns.append(
+                    {
+                        "conv_id": conv["conv_id"],
+                        "turn_index": i,
+                        "history": turn["history"],
+                        "question": turn["question"],
+                        "gold_rewrite": turn.get("gold_rewrite", ""),
+                        "reference_answer": turn["reference_answer"],
+                        "gold_chunk_ids": turn.get("gold_chunk_ids", []),
+                    }
+                )
     return turns
 
 
@@ -126,6 +127,7 @@ def eval_set_hash(path: Path = EVAL_DATA_PATH) -> str:
 
 
 # ── Retrieval hit rate ────────────────────────────────────────────────────────
+
 
 def retrieval_hit_rate(retrieved_ids: list[str], gold_ids: list[str]) -> float:
     """Fraction of gold chunks that appear in the retrieved set."""
@@ -137,6 +139,7 @@ def retrieval_hit_rate(retrieved_ids: list[str], gold_ids: list[str]) -> float:
 
 # ── RAGAS evaluation ──────────────────────────────────────────────────────────
 
+
 def run_ragas_on_turn(
     question: str,
     answer: str,
@@ -147,17 +150,22 @@ def run_ragas_on_turn(
 ) -> dict[str, float]:
     """Run RAGAS faithfulness, context_precision, context_recall on one turn."""
     import warnings
+
     try:
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             from ragas import evaluate as ragas_evaluate
-            from ragas.dataset_schema import SingleTurnSample, EvaluationDataset
-            from ragas.metrics import Faithfulness, LLMContextPrecisionWithReference, LLMContextRecall
-            from ragas.llms import LangchainLLMWrapper
+            from ragas.dataset_schema import EvaluationDataset, SingleTurnSample
             from ragas.embeddings import LangchainEmbeddingsWrapper
+            from ragas.llms import LangchainLLMWrapper
+            from ragas.metrics import (
+                Faithfulness,
+                LLMContextPrecisionWithReference,
+                LLMContextRecall,
+            )
 
         ragas_llm = LangchainLLMWrapper(llm)
-        ragas_emb = LangchainEmbeddingsWrapper(embeddings)
+        LangchainEmbeddingsWrapper(embeddings)
 
         sample = SingleTurnSample(
             user_input=question,
@@ -187,15 +195,22 @@ def run_ragas_on_turn(
 
         return {
             "faithfulness": _get(["faithfulness"]),
-            "context_precision": _get(["llm_context_precision_with_reference", "context_precision_with_reference"]),
+            "context_precision": _get(
+                ["llm_context_precision_with_reference", "context_precision_with_reference"]
+            ),
             "context_recall": _get(["context_recall"]),
         }
     except Exception as e:
         print(f"  [warn] RAGAS failed: {e}")
-        return {"faithfulness": float("nan"), "context_precision": float("nan"), "context_recall": float("nan")}
+        return {
+            "faithfulness": float("nan"),
+            "context_precision": float("nan"),
+            "context_recall": float("nan"),
+        }
 
 
 # ── Per-strategy evaluation ───────────────────────────────────────────────────
+
 
 def evaluate_strategy(
     strategy_id: str,
@@ -225,28 +240,33 @@ def evaluate_strategy(
 
         hit_rate = retrieval_hit_rate(retrieved_ids, turn["gold_chunk_ids"])
 
-        rows.append({
-            "conv_id": turn["conv_id"],
-            "turn_index": turn["turn_index"],
-            "strategy": strategy_id,
-            "question": turn["question"],
-            "rewritten_query": result.retrieval.query,
-            "answer": result.answer,
-            "reference": turn["reference_answer"],
-            **ragas_scores,
-            "retrieval_hit_rate": hit_rate,
-        })
+        rows.append(
+            {
+                "conv_id": turn["conv_id"],
+                "turn_index": turn["turn_index"],
+                "strategy": strategy_id,
+                "question": turn["question"],
+                "rewritten_query": result.retrieval.query,
+                "answer": result.answer,
+                "reference": turn["reference_answer"],
+                **ragas_scores,
+                "retrieval_hit_rate": hit_rate,
+            }
+        )
 
     return pd.DataFrame(rows)
 
 
 # ── MLflow logging ────────────────────────────────────────────────────────────
 
+
 def get_git_sha() -> str:
     try:
-        return subprocess.check_output(
-            ["git", "rev-parse", "--short", "HEAD"], cwd=REPO_ROOT
-        ).decode().strip()
+        return (
+            subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=REPO_ROOT)
+            .decode()
+            .strip()
+        )
     except Exception:
         return "unknown"
 
@@ -268,18 +288,20 @@ def log_to_mlflow(
 
     with mlflow.start_run(run_name=run_name, tags=tags):
         # Params
-        mlflow.log_params({
-            "strategy": strategy_id,
-            "chat_model": cfg["chat_model"],
-            "embed_model": cfg["embed_model"],
-            "judge_model": cfg["judge_model"],
-            "k": cfg["k"],
-            "chunk_size": cfg["chunk_size"],
-            "delta_version": delta_version,
-            "git_sha": get_git_sha(),
-            "eval_set_hash": eval_set_hash(),
-            "n_turns": len(df),
-        })
+        mlflow.log_params(
+            {
+                "strategy": strategy_id,
+                "chat_model": cfg["chat_model"],
+                "embed_model": cfg["embed_model"],
+                "judge_model": cfg["judge_model"],
+                "k": cfg["k"],
+                "chunk_size": cfg["chunk_size"],
+                "delta_version": delta_version,
+                "git_sha": get_git_sha(),
+                "eval_set_hash": eval_set_hash(),
+                "n_turns": len(df),
+            }
+        )
 
         # Metrics (mean of numeric columns, skip NaN)
         for col in ["faithfulness", "context_precision", "context_recall", "retrieval_hit_rate"]:
@@ -295,6 +317,7 @@ def log_to_mlflow(
 
         # Config snapshot
         import yaml
+
         config_snapshot = {
             "eval": cfg,
             "strategy": get_strategies_config().get(strategy_id, {}),
@@ -309,17 +332,22 @@ def log_to_mlflow(
 
 # ── Entry point ───────────────────────────────────────────────────────────────
 
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "--mode", choices=["smoke", "full"], default="smoke",
-        help="smoke: 20 turns, 2 strategies; full: all turns, all strategies"
+        "--mode",
+        choices=["smoke", "full"],
+        default="smoke",
+        help="smoke: 20 turns, 2 strategies; full: all turns, all strategies",
     )
     parser.add_argument("--force", action="store_true", help="Skip cost confirmation")
     parser.add_argument("--ci", action="store_true", help="Tag MLflow runs as CI")
     parser.add_argument(
-        "--faithfulness-threshold", type=float, default=None,
-        help="Fail if mean faithfulness < threshold (used in CI)"
+        "--faithfulness-threshold",
+        type=float,
+        default=None,
+        help="Fail if mean faithfulness < threshold (used in CI)",
     )
     args = parser.parse_args()
 
@@ -355,6 +383,7 @@ def main():
     # LLM clients
     llm = get_chat_llm(temperature=cfg.get("temperature", 0))
     from carag.llm import get_embeddings
+
     embeddings = get_embeddings()
 
     # Run each strategy

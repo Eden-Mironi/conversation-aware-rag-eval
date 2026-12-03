@@ -1,0 +1,33 @@
+eval:
+  bootstrap_n: 10000
+  chat_model: gpt-4.1-mini
+  chunk_overlap: 50
+  chunk_size: 500
+  embed_model: text-embedding-3-small
+  full_n_turns: null
+  judge_model: gpt-4.1-mini
+  k: 5
+  max_cost_usd: 15.0
+  metrics:
+  - faithfulness
+  - context_precision
+  - context_recall
+  random_seed: 42
+  retrieval_hit_rate: true
+  smoke_n_turns: 20
+  smoke_strategies:
+  - S0
+  - S2
+  temperature: 0
+strategy:
+  context_type: summary_memory
+  description: "Winner of S0\u2013S4 for retrieval + summary memory for generation"
+  hyde: false
+  id: S5
+  multi_query: false
+  name: best_retrieval_summary_memory
+  recent_turns_kept: 2
+  retriever_type: __winner__
+  rewrite: true
+  summary_max_tokens: 300
+  summary_memory: true

@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
+from unittest.mock import MagicMock
+
 import pytest
-from unittest.mock import MagicMock, patch
 from langchain_core.documents import Document
 from langchain_core.messages import AIMessage
 
@@ -24,11 +25,19 @@ def mock_index():
     docs = [
         Document(
             page_content="WCAG 2.1 Success Criterion 1.1.1 requires text alternatives.",
-            metadata={"chunk_id": "chunk_001", "url": "https://www.w3.org/TR/WCAG22/", "section_title": "1.1.1 Non-text Content"},
+            metadata={
+                "chunk_id": "chunk_001",
+                "url": "https://www.w3.org/TR/WCAG22/",
+                "section_title": "1.1.1 Non-text Content",
+            },
         ),
         Document(
             page_content="Alternative text for images should be concise and descriptive.",
-            metadata={"chunk_id": "chunk_002", "url": "https://www.w3.org/TR/WCAG22/", "section_title": "Understanding 1.1.1"},
+            metadata={
+                "chunk_id": "chunk_002",
+                "url": "https://www.w3.org/TR/WCAG22/",
+                "section_title": "Understanding 1.1.1",
+            },
         ),
     ]
     index = MagicMock()

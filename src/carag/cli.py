@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-import typer
 from pathlib import Path
+
+import typer
 from rich.console import Console
 from rich.markdown import Markdown
 
@@ -13,6 +14,7 @@ console = Console()
 
 try:
     from dotenv import load_dotenv
+
     load_dotenv(REPO_ROOT / ".env")
 except ImportError:
     pass
@@ -24,7 +26,6 @@ def chat(
     k: int = typer.Option(5, help="Number of chunks to retrieve"),
 ):
     """Interactive multi-turn chat with the RAG assistant."""
-    from carag.config import get_eval_config
     from carag.data import build_faiss_index
     from carag.llm import get_chat_llm
     from carag.pipeline import run_turn
@@ -55,7 +56,9 @@ def chat(
 
         console.print("\n[bold blue]Assistant:[/bold blue]")
         console.print(Markdown(result.answer))
-        console.print(f"\n[dim]Retrieved {len(result.retrieval.docs)} chunks. Query: {result.retrieval.query[:80]}…[/dim]\n")
+        console.print(
+            f"\n[dim]Retrieved {len(result.retrieval.docs)} chunks. Query: {result.retrieval.query[:80]}…[/dim]\n"
+        )
 
         history.append(("human", question))
         history.append(("assistant", result.answer))

@@ -5,9 +5,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from langchain_community.vectorstores import FAISS
+from langchain_core.documents import Document
 from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import HumanMessage, SystemMessage
-from langchain_core.documents import Document
 
 from carag.strategies.base import BaseStrategy, RetrievalResult
 

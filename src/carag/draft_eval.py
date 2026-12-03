@@ -20,12 +20,12 @@ REPO_ROOT = Path(__file__).parent.parent.parent
 
 try:
     from dotenv import load_dotenv
+
     load_dotenv(REPO_ROOT / ".env")
 except ImportError:
     pass
 
-from carag.config import get_eval_config, get_settings
-from carag.data import build_faiss_index, load_silver_table
+from carag.data import load_silver_table
 from carag.llm import get_chat_llm
 
 DRAFT_SYSTEM = """You are an expert at creating evaluation datasets for retrieval-augmented generation (RAG) systems.
@@ -115,8 +115,9 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--n-conversations", type=int, default=60)
     parser.add_argument(
-        "--output", type=Path,
-        default=REPO_ROOT / "eval_data" / "draft" / "conversations_draft.jsonl"
+        "--output",
+        type=Path,
+        default=REPO_ROOT / "eval_data" / "draft" / "conversations_draft.jsonl",
     )
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
@@ -149,14 +150,13 @@ def main():
             f.write(json.dumps(conv) + "\n")
 
     n_turns = sum(
-        len([t for t in c.get("turns", []) if t.get("type") == "follow_up"])
-        for c in conversations
+        len([t for t in c.get("turns", []) if t.get("type") == "follow_up"]) for c in conversations
     )
     print(f"\n[draft] Drafted {len(conversations)} conversations, {n_turns} follow-up turns")
     print(f"[draft] Failures: {failed}")
     print(f"[draft] Output: {args.output}")
-    print(f"\nNext step: run the annotation review tool:")
-    print(f"  streamlit run src/carag/review_tool.py")
+    print("\nNext step: run the annotation review tool:")
+    print("  streamlit run src/carag/review_tool.py")
 
 
 if __name__ == "__main__":

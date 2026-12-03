@@ -1,0 +1,33 @@
+eval:
+  bootstrap_n: 10000
+  chat_model: gpt-4.1-mini
+  chunk_overlap: 50
+  chunk_size: 500
+  embed_model: text-embedding-3-small
+  full_n_turns: null
+  judge_model: gpt-4.1-mini
+  k: 5
+  max_cost_usd: 15.0
+  metrics:
+  - faithfulness
+  - context_precision
+  - context_recall
+  random_seed: 42
+  retrieval_hit_rate: true
+  smoke_n_turns: 20
+  smoke_strategies:
+  - S0
+  - S2
+  temperature: 0
+strategy:
+  context_type: full_history
+  description: Rewrite + 3 paraphrases, retrieve for each, fuse with reciprocal rank
+    fusion
+  hyde: false
+  id: S4
+  multi_query: true
+  n_paraphrases: 3
+  name: rewrite_multi_query
+  retriever_type: rewrite_multi_query
+  rewrite: true
+  summary_memory: false

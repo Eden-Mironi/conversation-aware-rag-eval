@@ -20,7 +20,7 @@ import hashlib
 import json
 import time
 from pathlib import Path
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urljoin
 
 import requests
 from bs4 import BeautifulSoup
@@ -135,7 +135,14 @@ def crawl(seed_urls: list[str], max_pages: int, output_dir: Path) -> list[dict]:
 
     # Write an index manifest
     manifest_path = output_dir / "_manifest.json"
-    manifest = [{"url": p["url"], "title": p["title"], "file": f"{hashlib.sha256(p['url'].encode()).hexdigest()[:12]}.json"} for p in pages]
+    manifest = [
+        {
+            "url": p["url"],
+            "title": p["title"],
+            "file": f"{hashlib.sha256(p['url'].encode()).hexdigest()[:12]}.json",
+        }
+        for p in pages
+    ]
     with open(manifest_path, "w") as f:
         json.dump(manifest, f, indent=2)
 
