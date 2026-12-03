@@ -1,0 +1,3118 @@
+{
+  "reviewed": {
+    "conv_0000_1": "accepted",
+    "conv_0000_2": "accepted",
+    "conv_0001_1": "accepted",
+    "conv_0001_2": "accepted",
+    "conv_0002_1": "accepted",
+    "conv_0002_2": "accepted",
+    "conv_0003_1": "accepted",
+    "conv_0003_2": "accepted",
+    "conv_0004_1": "accepted",
+    "conv_0004_2": "accepted",
+    "conv_0005_1": "accepted",
+    "conv_0005_2": "accepted",
+    "conv_0006_1": "accepted",
+    "conv_0006_2": "accepted",
+    "conv_0007_1": "accepted",
+    "conv_0007_2": "accepted",
+    "conv_0008_1": "accepted",
+    "conv_0008_2": "accepted",
+    "conv_0009_1": "accepted",
+    "conv_0009_2": "accepted",
+    "conv_0010_1": "accepted",
+    "conv_0010_2": "accepted",
+    "conv_0011_1": "accepted",
+    "conv_0011_2": "accepted",
+    "conv_0012_1": "accepted",
+    "conv_0012_2": "accepted",
+    "conv_0013_1": "accepted",
+    "conv_0013_2": "accepted",
+    "conv_0014_1": "accepted",
+    "conv_0014_2": "accepted",
+    "conv_0015_1": "accepted",
+    "conv_0015_2": "accepted",
+    "conv_0016_1": "accepted",
+    "conv_0016_2": "accepted",
+    "conv_0017_1": "accepted",
+    "conv_0017_2": "accepted",
+    "conv_0018_1": "accepted",
+    "conv_0018_2": "accepted",
+    "conv_0019_1": "accepted",
+    "conv_0019_2": "accepted",
+    "conv_0020_1": "accepted",
+    "conv_0020_2": "accepted",
+    "conv_0021_1": "accepted",
+    "conv_0021_2": "accepted",
+    "conv_0022_1": "accepted",
+    "conv_0022_2": "accepted",
+    "conv_0023_1": "accepted",
+    "conv_0023_2": "accepted",
+    "conv_0024_1": "accepted",
+    "conv_0024_2": "accepted",
+    "conv_0025_1": "accepted",
+    "conv_0025_2": "accepted",
+    "conv_0026_1": "accepted",
+    "conv_0026_2": "accepted",
+    "conv_0027_1": "accepted",
+    "conv_0027_2": "accepted",
+    "conv_0028_1": "accepted",
+    "conv_0028_2": "accepted",
+    "conv_0029_1": "accepted",
+    "conv_0029_2": "accepted",
+    "conv_0030_1": "accepted",
+    "conv_0030_2": "accepted",
+    "conv_0031_1": "accepted",
+    "conv_0031_2": "accepted",
+    "conv_0032_1": "accepted",
+    "conv_0032_2": "accepted",
+    "conv_0033_1": "accepted",
+    "conv_0033_2": "accepted",
+    "conv_0034_1": "accepted",
+    "conv_0034_2": "accepted",
+    "conv_0035_1": "accepted",
+    "conv_0035_2": "accepted",
+    "conv_0036_1": "accepted",
+    "conv_0036_2": "accepted",
+    "conv_0037_1": "accepted",
+    "conv_0037_2": "accepted",
+    "conv_0038_1": "accepted",
+    "conv_0038_2": "accepted",
+    "conv_0039_1": "accepted",
+    "conv_0039_2": "accepted",
+    "conv_0040_1": "accepted",
+    "conv_0040_2": "accepted",
+    "conv_0041_1": "accepted",
+    "conv_0041_2": "accepted",
+    "conv_0042_1": "accepted",
+    "conv_0042_2": "accepted",
+    "conv_0043_1": "accepted",
+    "conv_0043_2": "accepted",
+    "conv_0044_1": "accepted",
+    "conv_0044_2": "accepted",
+    "conv_0045_1": "accepted",
+    "conv_0045_2": "accepted",
+    "conv_0046_1": "accepted",
+    "conv_0046_2": "accepted",
+    "conv_0047_1": "accepted",
+    "conv_0047_2": "accepted",
+    "conv_0048_1": "accepted",
+    "conv_0048_2": "accepted",
+    "conv_0049_1": "accepted",
+    "conv_0049_2": "accepted",
+    "conv_0050_1": "accepted",
+    "conv_0050_2": "accepted",
+    "conv_0051_1": "accepted",
+    "conv_0051_2": "accepted",
+    "conv_0052_1": "accepted",
+    "conv_0052_2": "accepted",
+    "conv_0053_1": "accepted",
+    "conv_0053_2": "accepted",
+    "conv_0054_1": "accepted",
+    "conv_0054_2": "accepted",
+    "conv_0055_1": "accepted",
+    "conv_0055_2": "accepted",
+    "conv_0056_1": "accepted",
+    "conv_0056_2": "accepted",
+    "conv_0057_1": "accepted",
+    "conv_0057_2": "accepted",
+    "conv_0058_1": "accepted",
+    "conv_0058_2": "accepted",
+    "conv_0059_1": "accepted",
+    "conv_0059_2": "accepted"
+  },
+  "accepted": [
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "Does that minimum size apply to all interactive elements on a webpage?",
+      "gold_rewrite": "Does the minimum target size requirement in SC 2.5.8 apply to all interactive elements on a webpage?",
+      "reference_answer": "Yes, SC 2.5.8 requires that all interactive user interface components meet the minimum target size to be accessible.",
+      "gold_chunk_ids": [
+        "70bdba609d69e99f5abbf34b4ffefaf1_13"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What is the minimum target size requirement according to SC 2.5.8 for web accessibility?"
+        },
+        {
+          "role": "assistant",
+          "content": "SC 2.5.8 specifies a minimum target size for user interface components to ensure accessibility, as part of Level AA requirements."
+        }
+      ],
+      "conv_id": "conv_0000"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "What about mobile devices? Is this size standard the same there?",
+      "gold_rewrite": "Is the minimum target size requirement in SC 2.5.8 the same for user interface components on mobile devices?",
+      "reference_answer": "SC 2.5.8 applies universally, including mobile devices, to ensure that interactive elements are large enough for users to activate easily.",
+      "gold_chunk_ids": [
+        "70bdba609d69e99f5abbf34b4ffefaf1_13"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What is the minimum target size requirement according to SC 2.5.8 for web accessibility?"
+        },
+        {
+          "role": "assistant",
+          "content": "SC 2.5.8 specifies a minimum target size for user interface components to ensure accessibility, as part of Level AA requirements."
+        },
+        {
+          "role": "human",
+          "content": "Does that minimum size apply to all interactive elements on a webpage?"
+        },
+        {
+          "role": "assistant",
+          "content": "Yes, SC 2.5.8 requires that all interactive user interface components meet the minimum target size to be accessible."
+        }
+      ],
+      "conv_id": "conv_0000"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "What about when the grid is an HTML table? Do we still need those ARIA attributes?",
+      "gold_rewrite": "When the grid is an HTML table element, is it necessary to use ARIA roles like aria-rowspan or aria-colspan for rows and cells?",
+      "reference_answer": "If the grid role is applied to an HTML table element, it is not necessary to use ARIA roles for rows and cells because the HTML elements have implied ARIA semantics; instead, HTML rowspan and colspan attributes must be used for cells that span multiple rows or columns.",
+      "gold_chunk_ids": [
+        "eede9707abe7abdd5b859b67c8589935_10"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "How should ARIA roles and attributes be used for grids that are not HTML table elements?"
+        },
+        {
+          "role": "assistant",
+          "content": "For grids that are not HTML table elements, aria-rowspan or aria-colspan should be applied to cells that span multiple rows or columns, and aria-colindex or aria-rowindex should be set to indicate the position of a cell within a row or column."
+        }
+      ],
+      "conv_id": "conv_0001"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Does that mean we can mix aria-owns with the DOM structure for rows and cells?",
+      "gold_rewrite": "Is it acceptable to include rows or cells in a grid using aria-owns alongside the DOM descendants of the grid element?",
+      "reference_answer": "Rows or cells included in a grid via aria-owns will be presented to assistive technologies after the DOM descendants of the grid element unless those DOM descendants are also included in the aria-owns attribute.",
+      "gold_chunk_ids": [
+        "eede9707abe7abdd5b859b67c8589935_10"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "How should ARIA roles and attributes be used for grids that are not HTML table elements?"
+        },
+        {
+          "role": "assistant",
+          "content": "For grids that are not HTML table elements, aria-rowspan or aria-colspan should be applied to cells that span multiple rows or columns, and aria-colindex or aria-rowindex should be set to indicate the position of a cell within a row or column."
+        },
+        {
+          "role": "human",
+          "content": "What about when the grid is an HTML table? Do we still need those ARIA attributes?"
+        },
+        {
+          "role": "assistant",
+          "content": "If the grid role is applied to an HTML table element, it is not necessary to use ARIA roles for rows and cells because the HTML elements have implied ARIA semantics; instead, HTML rowspan and colspan attributes must be used for cells that span multiple rows or columns."
+        }
+      ],
+      "conv_id": "conv_0001"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "What about that landmark when there are multiple documents or applications embedded?",
+      "gold_rewrite": "How should banner landmarks be handled when a page contains nested document or application roles like iframes?",
+      "reference_answer": "When a page contains nested document or application roles, each document or application role may have one banner landmark, and if there is more than one banner landmark, each should have a unique label.",
+      "gold_chunk_ids": [
+        "f392f560a645a6c95c312c2b1fc8f314_2"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What is a banner landmark and how is it typically used on a webpage?"
+        },
+        {
+          "role": "assistant",
+          "content": "A banner landmark usually appears at the top of the page and spans the full width, containing elements like the site logo or search tool. Each page may have one banner landmark, which should be a top-level landmark."
+        }
+      ],
+      "conv_id": "conv_0002"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Does that apply to complementary landmarks as well?",
+      "gold_rewrite": "Are complementary landmarks also allowed to appear multiple times within nested document or application roles, and how should they be labeled?",
+      "reference_answer": "Complementary landmarks should be top-level landmarks and if a page includes more than one complementary landmark, each should have a unique label. When nested document or application roles exist, each may have one complementary landmark.",
+      "gold_chunk_ids": [
+        "f392f560a645a6c95c312c2b1fc8f314_2"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What is a banner landmark and how is it typically used on a webpage?"
+        },
+        {
+          "role": "assistant",
+          "content": "A banner landmark usually appears at the top of the page and spans the full width, containing elements like the site logo or search tool. Each page may have one banner landmark, which should be a top-level landmark."
+        },
+        {
+          "role": "human",
+          "content": "What about that landmark when there are multiple documents or applications embedded?"
+        },
+        {
+          "role": "assistant",
+          "content": "When a page contains nested document or application roles, each document or application role may have one banner landmark, and if there is more than one banner landmark, each should have a unique label."
+        }
+      ],
+      "conv_id": "conv_0002"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "Why is it important that they be descriptive?",
+      "gold_rewrite": "Why is it important that headings and labels be descriptive according to Success Criterion 2.4.6?",
+      "reference_answer": "Descriptive headings and labels help users find information more easily and understand the relationships between different parts of content, improving orientation especially for users with cognitive or visual disabilities.",
+      "gold_chunk_ids": [
+        "112b7bb7074027712e620946c8644734_0"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What is the purpose of Success Criterion 2.4.6 regarding headings and labels?"
+        },
+        {
+          "role": "assistant",
+          "content": "Success Criterion 2.4.6 requires that headings and labels describe the topic or purpose to help users understand and navigate web content more easily, especially benefiting those with cognitive or visual disabilities."
+        }
+      ],
+      "conv_id": "conv_0003"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Does that mean labels can be images too?",
+      "gold_rewrite": "According to Success Criterion 2.4.6, can labels be images instead of text?",
+      "reference_answer": "Yes, labels can be images if they serve as descriptive labels without additional text and their use is widely understood in context, such as a magnifying glass icon indicating a search field.",
+      "gold_chunk_ids": [
+        "112b7bb7074027712e620946c8644734_0"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What is the purpose of Success Criterion 2.4.6 regarding headings and labels?"
+        },
+        {
+          "role": "assistant",
+          "content": "Success Criterion 2.4.6 requires that headings and labels describe the topic or purpose to help users understand and navigate web content more easily, especially benefiting those with cognitive or visual disabilities."
+        },
+        {
+          "role": "human",
+          "content": "Why is it important that they be descriptive?"
+        },
+        {
+          "role": "assistant",
+          "content": "Descriptive headings and labels help users find information more easily and understand the relationships between different parts of content, improving orientation especially for users with cognitive or visual disabilities."
+        }
+      ],
+      "conv_id": "conv_0003"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "Does that mean the option must always have aria-selected=\"true\" when highlighted?",
+      "gold_rewrite": "Does an option in a listbox always need to have aria-selected=\"true\" when it is visually highlighted as selected?",
+      "reference_answer": "No, aria-selected=\"true\" occurs only when the option is referenced by aria-activedescendant, indicating it is visually highlighted as selected in that context.",
+      "gold_chunk_ids": [
+        "b6c5b450775b8a1a079efb27e4d7f231_4"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "How is an option in a listbox identified as selected according to ARIA practices?"
+        },
+        {
+          "role": "assistant",
+          "content": "An option in a listbox is identified as selected by specifying aria-selected=\"true\" on the option element when it is visually highlighted as selected, and this occurs only when the option is referenced by aria-activedescendant."
+        }
+      ],
+      "conv_id": "conv_0004"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "What about the accessible name for that option?",
+      "gold_rewrite": "How is the accessible name for an option in a listbox determined?",
+      "reference_answer": "The accessible name of the option is provided by the text content of the element representing the option.",
+      "gold_chunk_ids": [
+        "b6c5b450775b8a1a079efb27e4d7f231_4"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "How is an option in a listbox identified as selected according to ARIA practices?"
+        },
+        {
+          "role": "assistant",
+          "content": "An option in a listbox is identified as selected by specifying aria-selected=\"true\" on the option element when it is visually highlighted as selected, and this occurs only when the option is referenced by aria-activedescendant."
+        },
+        {
+          "role": "human",
+          "content": "Does that mean the option must always have aria-selected=\"true\" when highlighted?"
+        },
+        {
+          "role": "assistant",
+          "content": "No, aria-selected=\"true\" occurs only when the option is referenced by aria-activedescendant, indicating it is visually highlighted as selected in that context."
+        }
+      ],
+      "conv_id": "conv_0004"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "What about if it has rounded corners?",
+      "gold_rewrite": "Does an interactive target with rounded corners still meet the minimum size requirement if a 24 by 24 CSS pixel square cannot fit inside it?",
+      "reference_answer": "If the target has rounded corners that prevent a 24 by 24 CSS pixel square from fitting inside, it is considered undersized and does not meet the size requirement, although it may still pass if there is sufficient spacing around it.",
+      "gold_chunk_ids": [
+        "24d5624a2d2dcbdf6b8248b537eccf8e_3"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What is the minimum size requirement for interactive targets according to WCAG SC 2.5.8?"
+        },
+        {
+          "role": "assistant",
+          "content": "The minimum size requirement for interactive targets is that they must be at least 24 by 24 CSS pixels, meaning a solid 24 by 24 CSS pixel square can be drawn completely within the target aligned to the horizontal and vertical axis."
+        }
+      ],
+      "conv_id": "conv_0005"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Does that apply if the target is close to others?",
+      "gold_rewrite": "Does the minimum target size requirement still apply if the interactive target is close to adjacent targets?",
+      "reference_answer": "If a target is undersized but has sufficient space around it without adjacent targets, it may still pass the criterion due to the spacing exception.",
+      "gold_chunk_ids": [
+        "24d5624a2d2dcbdf6b8248b537eccf8e_3"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What is the minimum size requirement for interactive targets according to WCAG SC 2.5.8?"
+        },
+        {
+          "role": "assistant",
+          "content": "The minimum size requirement for interactive targets is that they must be at least 24 by 24 CSS pixels, meaning a solid 24 by 24 CSS pixel square can be drawn completely within the target aligned to the horizontal and vertical axis."
+        },
+        {
+          "role": "human",
+          "content": "What about if it has rounded corners?"
+        },
+        {
+          "role": "assistant",
+          "content": "If the target has rounded corners that prevent a 24 by 24 CSS pixel square from fitting inside, it is considered undersized and does not meet the size requirement, although it may still pass if there is sufficient spacing around it."
+        }
+      ],
+      "conv_id": "conv_0005"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "How does that relate to multiple controls implemented as a single element?",
+      "gold_rewrite": "How does the concept of user interface components relate to multiple controls implemented as a single programmatic element?",
+      "reference_answer": "Multiple user interface components may be implemented as a single programmatic element, but they are considered separate components if users perceive them as distinct controls.",
+      "gold_chunk_ids": [
+        "e0177753a5e7b7f099ff489f9660713b_24"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What is meant by a user interface component in web accessibility?"
+        },
+        {
+          "role": "assistant",
+          "content": "A user interface component is what the user perceives as a separate control for a distinct function, including form elements, links, and components generated by scripts."
+        }
+      ],
+      "conv_id": "conv_0006"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Does this definition affect how a web page is considered for conformance?",
+      "gold_rewrite": "Does the definition of user interface components affect how a web page is considered for conformance with accessibility guidelines?",
+      "reference_answer": "Yes, for conformance, a web page is considered a non-embedded resource obtained from a single URI including all resources rendered together, which may include multiple user interface components.",
+      "gold_chunk_ids": [
+        "e0177753a5e7b7f099ff489f9660713b_24"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What is meant by a user interface component in web accessibility?"
+        },
+        {
+          "role": "assistant",
+          "content": "A user interface component is what the user perceives as a separate control for a distinct function, including form elements, links, and components generated by scripts."
+        },
+        {
+          "role": "human",
+          "content": "How does that relate to multiple controls implemented as a single element?"
+        },
+        {
+          "role": "assistant",
+          "content": "Multiple user interface components may be implemented as a single programmatic element, but they are considered separate components if users perceive them as distinct controls."
+        }
+      ],
+      "conv_id": "conv_0006"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "What happens if they don't specify a background color for that?",
+      "gold_rewrite": "What happens if a background color is not specified when text color is specified under WCAG 1.4.3?",
+      "reference_answer": "It is a failure if no background color is specified when the text color is specified, because the user's default background color is unknown and cannot be evaluated for sufficient contrast.",
+      "gold_chunk_ids": [
+        "269bbba9196668712d27458682792b76_10"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What is the minimum contrast ratio required for text under WCAG Success Criterion 1.4.3?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG Success Criterion 1.4.3 requires a minimum contrast ratio between text and its background to ensure readability, measured with anti-aliasing turned off and assuming white background if none is specified."
+        }
+      ],
+      "conv_id": "conv_0007"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Does that also apply if there's a border around the letters?",
+      "gold_rewrite": "Does the minimum contrast requirement under WCAG 1.4.3 apply when there is a border around the letters?",
+      "reference_answer": "Yes, a narrow border around the letter adds contrast and is used in calculating contrast between the letter and its background, while a wide border acting as a halo is considered background.",
+      "gold_chunk_ids": [
+        "269bbba9196668712d27458682792b76_10"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What is the minimum contrast ratio required for text under WCAG Success Criterion 1.4.3?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG Success Criterion 1.4.3 requires a minimum contrast ratio between text and its background to ensure readability, measured with anti-aliasing turned off and assuming white background if none is specified."
+        },
+        {
+          "role": "human",
+          "content": "What happens if they don't specify a background color for that?"
+        },
+        {
+          "role": "assistant",
+          "content": "It is a failure if no background color is specified when the text color is specified, because the user's default background color is unknown and cannot be evaluated for sufficient contrast."
+        }
+      ],
+      "conv_id": "conv_0007"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "How does that help users with cognitive disabilities?",
+      "gold_rewrite": "How does making symbols interoperable help users with cognitive disabilities?",
+      "reference_answer": "Making symbols interoperable helps users with cognitive disabilities by providing familiar symbols and graphics, reducing cognitive overload, and supporting features like keyboard shortcuts, which aid memory, focus, language, and decision making.",
+      "gold_chunk_ids": [
+        "2b2566f106d3dd30f855fa273e63007c_1"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 1.3.6 require regarding symbols used by non-vocal users?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG SC 1.3.6 requires that symbols used by non-vocal users be interoperable across different devices and applications, allowing users to understand content not made by a single company by mapping their symbols to the same nodes."
+        }
+      ],
+      "conv_id": "conv_0008"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "What about keyboard shortcuts for that?",
+      "gold_rewrite": "How do keyboard shortcuts support users in the context of interoperable symbols for cognitive disabilities?",
+      "reference_answer": "Keyboard shortcuts support users by providing easier navigation and reducing cognitive load, which is beneficial for users with cognitive disabilities who rely on familiar interfaces and fewer features.",
+      "gold_chunk_ids": [
+        "2b2566f106d3dd30f855fa273e63007c_1"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 1.3.6 require regarding symbols used by non-vocal users?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG SC 1.3.6 requires that symbols used by non-vocal users be interoperable across different devices and applications, allowing users to understand content not made by a single company by mapping their symbols to the same nodes."
+        },
+        {
+          "role": "human",
+          "content": "How does that help users with cognitive disabilities?"
+        },
+        {
+          "role": "assistant",
+          "content": "Making symbols interoperable helps users with cognitive disabilities by providing familiar symbols and graphics, reducing cognitive overload, and supporting features like keyboard shortcuts, which aid memory, focus, language, and decision making."
+        }
+      ],
+      "conv_id": "conv_0008"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "What about that carousel? How is it controlled accessibly?",
+      "gold_rewrite": "How is the Auto-Rotating Image Carousel controlled accessibly according to the passage?",
+      "reference_answer": "The Auto-Rotating Image Carousel is made accessible by providing buttons for slide control or tabs for slide control, allowing users to navigate the carousel content effectively.",
+      "gold_chunk_ids": [
+        "e4f0097636fffc950a92e1820a68a211_7"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What are some examples of accessible UI components mentioned in the passage?"
+        },
+        {
+          "role": "assistant",
+          "content": "The passage lists many accessible UI components such as Media Seek Slider, Vertical Temperature Slider, Date Picker Spin Button, Switch using HTML Button or Checkbox Input, Sortable Table, Toolbar with aria-label, Breadcrumb, Auto-Rotating Image Carousel with buttons or tabs, Editable Combobox variants, Link Editor Menubar, Navigation Menubar, Rating Radio Group, and many others."
+        }
+      ],
+      "conv_id": "conv_0009"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Does it support keyboard navigation for that?",
+      "gold_rewrite": "Does the Auto-Rotating Image Carousel support keyboard navigation for slide control?",
+      "reference_answer": "Yes, the Auto-Rotating Image Carousel supports keyboard navigation through the use of buttons or tabs for slide control, which are accessible elements that can be focused and activated via keyboard.",
+      "gold_chunk_ids": [
+        "e4f0097636fffc950a92e1820a68a211_7"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What are some examples of accessible UI components mentioned in the passage?"
+        },
+        {
+          "role": "assistant",
+          "content": "The passage lists many accessible UI components such as Media Seek Slider, Vertical Temperature Slider, Date Picker Spin Button, Switch using HTML Button or Checkbox Input, Sortable Table, Toolbar with aria-label, Breadcrumb, Auto-Rotating Image Carousel with buttons or tabs, Editable Combobox variants, Link Editor Menubar, Navigation Menubar, Rating Radio Group, and many others."
+        },
+        {
+          "role": "human",
+          "content": "What about that carousel? How is it controlled accessibly?"
+        },
+        {
+          "role": "assistant",
+          "content": "The Auto-Rotating Image Carousel is made accessible by providing buttons for slide control or tabs for slide control, allowing users to navigate the carousel content effectively."
+        }
+      ],
+      "conv_id": "conv_0009"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "Does that mean link text alone is always enough?",
+      "gold_rewrite": "Does WCAG success criterion 2.4.4 require that link text alone must always be sufficient to determine the link's purpose?",
+      "reference_answer": "No, the link text alone does not always have to be sufficient; the link purpose can also be determined from the link text together with its context as per WCAG 2.4.4.",
+      "gold_chunk_ids": [
+        "a576bdf1f7ad458ca3668fef5433b79f_12"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does the WCAG success criterion 2.4.4 require regarding link purpose?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG success criterion 2.4.4 requires that the purpose of each link can be determined from the link text alone or from the link text together with its context, ensuring users understand where the link will take them."
+        }
+      ],
+      "conv_id": "conv_0010"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "What about images used as links? How does that fit in?",
+      "gold_rewrite": "How does WCAG success criterion 2.4.4 apply to images used as links in terms of conveying link purpose?",
+      "reference_answer": "For images used as links, the link purpose must be clear either from the image's alt text or from the image together with its context, in line with WCAG 2.4.4 requirements.",
+      "gold_chunk_ids": [
+        "a576bdf1f7ad458ca3668fef5433b79f_12"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does the WCAG success criterion 2.4.4 require regarding link purpose?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG success criterion 2.4.4 requires that the purpose of each link can be determined from the link text alone or from the link text together with its context, ensuring users understand where the link will take them."
+        },
+        {
+          "role": "human",
+          "content": "Does that mean link text alone is always enough?"
+        },
+        {
+          "role": "assistant",
+          "content": "No, the link text alone does not always have to be sufficient; the link purpose can also be determined from the link text together with its context as per WCAG 2.4.4."
+        }
+      ],
+      "conv_id": "conv_0010"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "What kind of functionality does it provide to help users with disabilities?",
+      "gold_rewrite": "What kind of functionality do assistive technologies provide to help users with disabilities?",
+      "reference_answer": "Assistive technologies provide alternative presentations like synthesized speech or magnified content, alternative input methods such as voice, additional navigation or orientation mechanisms, and content transformations to improve accessibility.",
+      "gold_chunk_ids": [
+        "6c22415c5bd8b897cfd513c0963030bc_5"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What are assistive technologies and how do they differ from mainstream user agents?"
+        },
+        {
+          "role": "assistant",
+          "content": "Assistive technologies are hardware or software that provide specific functionality to meet the needs of users with disabilities beyond those offered by mainstream user agents. Unlike mainstream user agents that target broad audiences, assistive technologies focus on narrowly defined populations with specific disabilities."
+        }
+      ],
+      "conv_id": "conv_0011"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Does that include screen readers and magnifiers?",
+      "gold_rewrite": "Do assistive technologies include screen readers and screen magnifiers?",
+      "reference_answer": "Yes, assistive technologies include screen readers used by people who are blind to read text via synthesized speech or braille, and screen magnifiers used by people with visual or print disabilities to improve text readability.",
+      "gold_chunk_ids": [
+        "6c22415c5bd8b897cfd513c0963030bc_5"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What are assistive technologies and how do they differ from mainstream user agents?"
+        },
+        {
+          "role": "assistant",
+          "content": "Assistive technologies are hardware or software that provide specific functionality to meet the needs of users with disabilities beyond those offered by mainstream user agents. Unlike mainstream user agents that target broad audiences, assistive technologies focus on narrowly defined populations with specific disabilities."
+        },
+        {
+          "role": "human",
+          "content": "What kind of functionality does it provide to help users with disabilities?"
+        },
+        {
+          "role": "assistant",
+          "content": "Assistive technologies provide alternative presentations like synthesized speech or magnified content, alternative input methods such as voice, additional navigation or orientation mechanisms, and content transformations to improve accessibility."
+        }
+      ],
+      "conv_id": "conv_0011"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "Does that mean users have to manually stop it every time?",
+      "gold_rewrite": "Does Success Criterion 2.2.2 require users to manually stop moving or auto-updating content every time it appears?",
+      "reference_answer": "No, the content must be paused or stopped by user request and not resume until the user requests it again, ensuring control is given to the user rather than automatic interruptions.",
+      "gold_chunk_ids": [
+        "67047fadefeb9df83ef6704c54026fbe_9"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does Success Criterion 2.2.2 Pause, Stop, Hide require for web content?"
+        },
+        {
+          "role": "assistant",
+          "content": "Success Criterion 2.2.2 requires that users must be able to pause, stop, or hide moving, blinking, scrolling, or auto-updating information that starts automatically, lasts more than five seconds, and is presented in parallel with other content."
+        }
+      ],
+      "conv_id": "conv_0012"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "What about a process that requires multiple user actions, does that affect this?",
+      "gold_rewrite": "How does Success Criterion 2.2.2 apply to processes that require a series of user actions to complete an activity?",
+      "reference_answer": "The criterion applies to processes where each user action is required to complete an activity, ensuring that any moving or auto-updating content can be paused or stopped by the user during these steps.",
+      "gold_chunk_ids": [
+        "67047fadefeb9df83ef6704c54026fbe_9"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does Success Criterion 2.2.2 Pause, Stop, Hide require for web content?"
+        },
+        {
+          "role": "assistant",
+          "content": "Success Criterion 2.2.2 requires that users must be able to pause, stop, or hide moving, blinking, scrolling, or auto-updating information that starts automatically, lasts more than five seconds, and is presented in parallel with other content."
+        },
+        {
+          "role": "human",
+          "content": "Does that mean users have to manually stop it every time?"
+        },
+        {
+          "role": "assistant",
+          "content": "No, the content must be paused or stopped by user request and not resume until the user requests it again, ensuring control is given to the user rather than automatic interruptions."
+        }
+      ],
+      "conv_id": "conv_0012"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "Does that mean errors have to be shown next to the fields?",
+      "gold_rewrite": "Does WCAG SC 3.3.1 require that error messages be displayed next to the specific fields in error?",
+      "reference_answer": "No, WCAG SC 3.3.1 does not mandate how errors are displayed; errors can be shown inline, listed at the start of a form, or in an alert, as long as they are presented in text or a text alternative.",
+      "gold_chunk_ids": [
+        "2d431aaed4cdf266ab6a0ce5a6ecdbf3_1"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 3.3.1 require regarding error identification in web forms?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG SC 3.3.1 requires that when a user makes an input error, the error must be identified and described to the user in text or a text alternative."
+        }
+      ],
+      "conv_id": "conv_0013"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "What about if the page automatically corrects the input?",
+      "gold_rewrite": "According to WCAG SC 3.3.1, if a page automatically changes an input value to fall within an allowed range, does the user still need to be informed of this change?",
+      "reference_answer": "Yes, even if the page automatically adjusts the input value, the user must be informed of the change through an error description to meet SC 3.3.1.",
+      "gold_chunk_ids": [
+        "2d431aaed4cdf266ab6a0ce5a6ecdbf3_1"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 3.3.1 require regarding error identification in web forms?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG SC 3.3.1 requires that when a user makes an input error, the error must be identified and described to the user in text or a text alternative."
+        },
+        {
+          "role": "human",
+          "content": "Does that mean errors have to be shown next to the fields?"
+        },
+        {
+          "role": "assistant",
+          "content": "No, WCAG SC 3.3.1 does not mandate how errors are displayed; errors can be shown inline, listed at the start of a form, or in an alert, as long as they are presented in text or a text alternative."
+        }
+      ],
+      "conv_id": "conv_0013"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "Why is it important that it works with keyboard input?",
+      "gold_rewrite": "Why is it important that all functionality works with keyboard input according to WCAG Guideline 2.1?",
+      "reference_answer": "Because keyboard input is universally supported by people with different disabilities and can be generated by various assistive technologies, making web content accessible to a wider range of users.",
+      "gold_chunk_ids": [
+        "94c0a76c5dd4a80483341ca865968d5f_0"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Guideline 2.1 say about keyboard accessibility?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG Guideline 2.1 requires that all functionality be available from a keyboard interface, ensuring that users can operate web content using keystrokes from keyboards or keyboard emulators."
+        }
+      ],
+      "conv_id": "conv_0014"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "What about devices that don't have a native keyboard?",
+      "gold_rewrite": "How does WCAG Guideline 2.1 address keyboard accessibility on devices that do not have a native keyboard?",
+      "reference_answer": "WCAG acknowledges that some devices lack native keyboards but states they still have keyboard interfaces through emulators or other input methods like speech-to-text, allowing them to generate keystrokes.",
+      "gold_chunk_ids": [
+        "94c0a76c5dd4a80483341ca865968d5f_0"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Guideline 2.1 say about keyboard accessibility?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG Guideline 2.1 requires that all functionality be available from a keyboard interface, ensuring that users can operate web content using keystrokes from keyboards or keyboard emulators."
+        },
+        {
+          "role": "human",
+          "content": "Why is it important that it works with keyboard input?"
+        },
+        {
+          "role": "assistant",
+          "content": "Because keyboard input is universally supported by people with different disabilities and can be generated by various assistive technologies, making web content accessible to a wider range of users."
+        }
+      ],
+      "conv_id": "conv_0014"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "What about the aria-live attribute? How does that impact the carousel's announcements?",
+      "gold_rewrite": "How does the aria-live attribute affect announcements made by assistive technologies for a carousel component?",
+      "reference_answer": "The aria-live attribute applied to the carousel's slide container controls whether assistive technologies automatically announce changes; 'off' means no automatic announcements during automatic rotation, while 'polite' causes screen readers to announce slide content when its tab is activated.",
+      "gold_chunk_ids": [
+        "f75eb01c1a96e7fc66a521071629579e_5"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "How does the aria-roledescription attribute affect a carousel element for assistive technologies?"
+        },
+        {
+          "role": "assistant",
+          "content": "The aria-roledescription attribute informs assistive technologies to identify the element as a \"carousel\" rather than as a generic \"region,\" affecting how the role is rendered but not the functionality such as navigation commands."
+        }
+      ],
+      "conv_id": "conv_0015"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Does that apply to the tab buttons as well? How are they managed for accessibility?",
+      "gold_rewrite": "How are tab buttons within an accessible carousel managed with ARIA attributes to support accessibility?",
+      "reference_answer": "Tab buttons serve as controls with roles and states such as aria-selected to indicate activation, tabindex to manage focus, and aria-controls to associate tabs with their panels, ensuring only the selected tab is in the tab sequence and activated when focused.",
+      "gold_chunk_ids": [
+        "f75eb01c1a96e7fc66a521071629579e_5"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "How does the aria-roledescription attribute affect a carousel element for assistive technologies?"
+        },
+        {
+          "role": "assistant",
+          "content": "The aria-roledescription attribute informs assistive technologies to identify the element as a \"carousel\" rather than as a generic \"region,\" affecting how the role is rendered but not the functionality such as navigation commands."
+        },
+        {
+          "role": "human",
+          "content": "What about the aria-live attribute? How does that impact the carousel's announcements?"
+        },
+        {
+          "role": "assistant",
+          "content": "The aria-live attribute applied to the carousel's slide container controls whether assistive technologies automatically announce changes; 'off' means no automatic announcements during automatic rotation, while 'polite' causes screen readers to announce slide content when its tab is activated."
+        }
+      ],
+      "conv_id": "conv_0015"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "Does that resizing affect images or just text?",
+      "gold_rewrite": "Does the text resizing requirement in WCAG 2.1 SC 1.4.4 apply to images or only to text?",
+      "reference_answer": "The resizing requirement in SC 1.4.4 applies specifically to text; images are not required to resize but should not interfere with text readability.",
+      "gold_chunk_ids": [
+        "a8b96c664edf8cfdae8b57d0819132e6_9"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG 2.1 Success Criterion 1.4.4 require regarding text resizing?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG 2.1 Success Criterion 1.4.4 requires that text can be resized up to 200% without loss of content or functionality to ensure readability for users with low vision."
+        }
+      ],
+      "conv_id": "conv_0016"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "What about keyboard navigation for that?",
+      "gold_rewrite": "Does WCAG 2.1 SC 1.4.4 include any requirements related to keyboard navigation when text is resized?",
+      "reference_answer": "SC 1.4.4 focuses on text resizing and does not specifically address keyboard navigation; keyboard accessibility is covered under other criteria.",
+      "gold_chunk_ids": [
+        "a8b96c664edf8cfdae8b57d0819132e6_9"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG 2.1 Success Criterion 1.4.4 require regarding text resizing?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG 2.1 Success Criterion 1.4.4 requires that text can be resized up to 200% without loss of content or functionality to ensure readability for users with low vision."
+        },
+        {
+          "role": "human",
+          "content": "Does that resizing affect images or just text?"
+        },
+        {
+          "role": "assistant",
+          "content": "The resizing requirement in SC 1.4.4 applies specifically to text; images are not required to resize but should not interfere with text readability."
+        }
+      ],
+      "conv_id": "conv_0016"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "What are common failures related to that?",
+      "gold_rewrite": "What are common failures related to presenting navigation links in a consistent relative order as required by WCAG 3.2.3?",
+      "reference_answer": "A common failure is presenting navigation links in a different relative order on different pages, which violates Success Criterion 3.2.3.",
+      "gold_chunk_ids": [
+        "910dd36a1cacefbfbe361839e7ff6b8b_2"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 3.2.3 require regarding navigation?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG Success Criterion 3.2.3 requires that navigation links be presented in a consistent relative order each time they appear to ensure predictable navigation for users."
+        }
+      ],
+      "conv_id": "conv_0017"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Are there any recommended techniques to help with this?",
+      "gold_rewrite": "Are there any recommended techniques to help present navigation links in a consistent relative order as required by WCAG 3.2.3?",
+      "reference_answer": "Yes, techniques such as presenting repeated components in the same relative order each time they appear (Technique G61) are recommended to meet this criterion.",
+      "gold_chunk_ids": [
+        "910dd36a1cacefbfbe361839e7ff6b8b_2"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 3.2.3 require regarding navigation?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG Success Criterion 3.2.3 requires that navigation links be presented in a consistent relative order each time they appear to ensure predictable navigation for users."
+        },
+        {
+          "role": "human",
+          "content": "What are common failures related to that?"
+        },
+        {
+          "role": "assistant",
+          "content": "A common failure is presenting navigation links in a different relative order on different pages, which violates Success Criterion 3.2.3."
+        }
+      ],
+      "conv_id": "conv_0017"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "What about when that status text is removed?",
+      "gold_rewrite": "What does WCAG SC 4.1.3 say about the removal of status text and how it should be handled for accessibility?",
+      "reference_answer": "When status text is removed, its absence may convey information, such as a system becoming available. To ensure non-sighted users receive this information, a non-visible status message like 'system available' should be provided.",
+      "gold_chunk_ids": [
+        "3304978442aa137d34523ff7311074a6_4"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 4.1.3 say about status messages?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG SC 4.1.3 requires that status messages be programmatically determined and presented to assistive technologies without receiving focus, ensuring users are informed of changes in status such as system availability or updates."
+        }
+      ],
+      "conv_id": "conv_0018"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Does that apply to icons or sounds as well?",
+      "gold_rewrite": "Does WCAG SC 4.1.3 require status messages conveyed by icons or sounds to be accessible to screen readers?",
+      "reference_answer": "Yes, status messages conveyed by icons or sounds must be accessible through text alternatives and appropriate roles so screen readers can announce them, as required by WCAG SC 4.1.3 and SC 1.1.1.",
+      "gold_chunk_ids": [
+        "3304978442aa137d34523ff7311074a6_4"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 4.1.3 say about status messages?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG SC 4.1.3 requires that status messages be programmatically determined and presented to assistive technologies without receiving focus, ensuring users are informed of changes in status such as system availability or updates."
+        },
+        {
+          "role": "human",
+          "content": "What about when that status text is removed?"
+        },
+        {
+          "role": "assistant",
+          "content": "When status text is removed, its absence may convey information, such as a system becoming available. To ensure non-sighted users receive this information, a non-visible status message like 'system available' should be provided."
+        }
+      ],
+      "conv_id": "conv_0018"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "What are common mistakes that cause failures for that?",
+      "gold_rewrite": "What are common mistakes that cause failures for WCAG Success Criterion 2.4.7 Focus Visible?",
+      "reference_answer": "Common mistakes include using scripts to remove focus when it is received and styling element outlines or borders in a way that removes or hides the visual focus indicator.",
+      "gold_chunk_ids": [
+        "374a584b3a771373362f1dc634977ff2_2"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 2.4.7 Focus Visible require?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG Success Criterion 2.4.7 requires that any user interface component in sequential focus order must have a visible focus indicator, such as a color or border change, to show when it is focused."
+        }
+      ],
+      "conv_id": "conv_0019"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Does that apply to components generated by scripts as well?",
+      "gold_rewrite": "Does WCAG Success Criterion 2.4.7 Focus Visible apply to user interface components generated by scripts?",
+      "reference_answer": "Yes, the focus visible requirement applies to all user interface components, including those generated by scripts, as they are perceived by users as distinct controls.",
+      "gold_chunk_ids": [
+        "374a584b3a771373362f1dc634977ff2_2"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 2.4.7 Focus Visible require?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG Success Criterion 2.4.7 requires that any user interface component in sequential focus order must have a visible focus indicator, such as a color or border change, to show when it is focused."
+        },
+        {
+          "role": "human",
+          "content": "What are common mistakes that cause failures for that?"
+        },
+        {
+          "role": "assistant",
+          "content": "Common mistakes include using scripts to remove focus when it is received and styling element outlines or borders in a way that removes or hides the visual focus indicator."
+        }
+      ],
+      "conv_id": "conv_0019"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "How can users turn off that feature if they don't want to use it?",
+      "gold_rewrite": "How can users disable motion-activated features like Shake to Undo according to WCAG 2.5.4?",
+      "reference_answer": "Users can turn off motion-activated features through an application setting or system-level features that allow disabling motion actuation, ensuring accessibility compliance.",
+      "gold_chunk_ids": [
+        "f3b4f1121487492a76c88cab65354492_2"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 2.5.4 say about motion actuation?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG Success Criterion 2.5.4 requires that users must be able to disable motion-activated features like Shake to Undo, and that conventional controls must be provided as alternatives to motion-based inputs."
+        }
+      ],
+      "conv_id": "conv_0020"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Are there examples of how they provide alternatives for that?",
+      "gold_rewrite": "What are examples of conventional controls provided as alternatives to motion-activated inputs under WCAG 2.5.4?",
+      "reference_answer": "Examples include buttons next to text fields to undo input instead of shaking, controls to navigate pages instead of tilting the device, and controls to pan or move views instead of moving the device.",
+      "gold_chunk_ids": [
+        "f3b4f1121487492a76c88cab65354492_2"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 2.5.4 say about motion actuation?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG Success Criterion 2.5.4 requires that users must be able to disable motion-activated features like Shake to Undo, and that conventional controls must be provided as alternatives to motion-based inputs."
+        },
+        {
+          "role": "human",
+          "content": "How can users turn off that feature if they don't want to use it?"
+        },
+        {
+          "role": "assistant",
+          "content": "Users can turn off motion-activated features through an application setting or system-level features that allow disabling motion actuation, ensuring accessibility compliance."
+        }
+      ],
+      "conv_id": "conv_0020"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "What about inline targets? How does that affect their size?",
+      "gold_rewrite": "How does WCAG 2.2 address the size requirements for inline interactive targets on a webpage?",
+      "reference_answer": "For inline targets, WCAG 2.2 states that the target size is constrained by the line-height of the surrounding non-target text, and the line-height should be interpreted perpendicular to the flow of text.",
+      "gold_chunk_ids": [
+        "c08826c9f9eb68f3dbe9db2855a4c427_26"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG 2.2 say about the minimum size for interactive targets on a webpage?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG 2.2 requires that interactive targets be large enough so that a 24 CSS pixel diameter circle centered on the bounding box of each target does not intersect another target or its circle, ensuring targets are not too close together."
+        }
+      ],
+      "conv_id": "conv_0021"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Does that also apply if the target is essential or legally required to be presented a certain way?",
+      "gold_rewrite": "Does WCAG 2.2 allow exceptions to the target size requirements if the target's presentation is essential or legally required?",
+      "reference_answer": "Yes, WCAG 2.2 allows exceptions to the target size requirements if a particular presentation of the target is essential or legally required for the information being conveyed.",
+      "gold_chunk_ids": [
+        "c08826c9f9eb68f3dbe9db2855a4c427_26"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG 2.2 say about the minimum size for interactive targets on a webpage?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG 2.2 requires that interactive targets be large enough so that a 24 CSS pixel diameter circle centered on the bounding box of each target does not intersect another target or its circle, ensuring targets are not too close together."
+        },
+        {
+          "role": "human",
+          "content": "What about inline targets? How does that affect their size?"
+        },
+        {
+          "role": "assistant",
+          "content": "For inline targets, WCAG 2.2 states that the target size is constrained by the line-height of the surrounding non-target text, and the line-height should be interpreted perpendicular to the flow of text."
+        }
+      ],
+      "conv_id": "conv_0021"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "Does it provide updates or news about accessibility?",
+      "gold_rewrite": "Does the W3C Web Accessibility Initiative provide updates or news about accessibility?",
+      "reference_answer": "Yes, the W3C Web Accessibility Initiative provides news and updates about accessibility, including options to get news via email and social media platforms like LinkedIn, Mastodon, and YouTube.",
+      "gold_chunk_ids": [
+        "74ad3a50a9156d310c2be87dc4a0f1ff_4"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "Where can I find official resources to make the web accessible to people with disabilities?"
+        },
+        {
+          "role": "assistant",
+          "content": "Official resources to make the web accessible to people with disabilities are available from the World Wide Web Consortium (W3C) through their Web Accessibility Initiative (WAI) website."
+        }
+      ],
+      "conv_id": "conv_0022"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "What about getting support or contacting them?",
+      "gold_rewrite": "How can I get support or contact the W3C Web Accessibility Initiative for accessibility questions?",
+      "reference_answer": "The W3C Web Accessibility Initiative provides contact options and support through their website, including a contact page and site map for navigation.",
+      "gold_chunk_ids": [
+        "74ad3a50a9156d310c2be87dc4a0f1ff_4"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "Where can I find official resources to make the web accessible to people with disabilities?"
+        },
+        {
+          "role": "assistant",
+          "content": "Official resources to make the web accessible to people with disabilities are available from the World Wide Web Consortium (W3C) through their Web Accessibility Initiative (WAI) website."
+        },
+        {
+          "role": "human",
+          "content": "Does it provide updates or news about accessibility?"
+        },
+        {
+          "role": "assistant",
+          "content": "Yes, the W3C Web Accessibility Initiative provides news and updates about accessibility, including options to get news via email and social media platforms like LinkedIn, Mastodon, and YouTube."
+        }
+      ],
+      "conv_id": "conv_0022"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "What does it mean that multiple components can be implemented as a single programmatic element?",
+      "gold_rewrite": "What does WCAG SC 1.3.6 mean when it says multiple user interface components may be implemented as a single programmatic element?",
+      "reference_answer": "It means that although multiple user interface components may be grouped in code as one element, they must still be perceived by the user as separate controls with distinct functions.",
+      "gold_chunk_ids": [
+        "2b2566f106d3dd30f855fa273e63007c_4"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG SC 1.3.6 Identify Purpose require for user interface components?"
+        },
+        {
+          "role": "assistant",
+          "content": "SC 1.3.6 requires that each user interface component must be a single control for a distinct function and be programmatically identifiable as such."
+        }
+      ],
+      "conv_id": "conv_0023"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Does that apply to components generated by scripts as well?",
+      "gold_rewrite": "Does WCAG SC 1.3.6 apply to user interface components generated by scripts?",
+      "reference_answer": "Yes, SC 1.3.6 applies to all user interface components including those generated by scripts, ensuring each has a distinct purpose and is programmatically identifiable.",
+      "gold_chunk_ids": [
+        "2b2566f106d3dd30f855fa273e63007c_4"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG SC 1.3.6 Identify Purpose require for user interface components?"
+        },
+        {
+          "role": "assistant",
+          "content": "SC 1.3.6 requires that each user interface component must be a single control for a distinct function and be programmatically identifiable as such."
+        },
+        {
+          "role": "human",
+          "content": "What does it mean that multiple components can be implemented as a single programmatic element?"
+        },
+        {
+          "role": "assistant",
+          "content": "It means that although multiple user interface components may be grouped in code as one element, they must still be perceived by the user as separate controls with distinct functions."
+        }
+      ],
+      "conv_id": "conv_0023"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "What about that logo image with text?",
+      "gold_rewrite": "Does SC 1.4.9 allow logos containing text as images without allowing text characteristics to be changed?",
+      "reference_answer": "Yes, logos containing text as images are exempt because the visual presentation is essential to the identity, so the text characteristics do not need to be changeable, but the image must have a text alternative.",
+      "gold_chunk_ids": [
+        "fa8ab4a10ba51def9631eccfb334e2bd_1"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG SC 1.4.9 say about images of text?"
+        },
+        {
+          "role": "assistant",
+          "content": "SC 1.4.9 requires that images of text must be presented in a way that allows their text characteristics to be changed, except for certain cases like logos or decorative images where changing text characteristics would defeat the purpose."
+        }
+      ],
+      "conv_id": "conv_0024"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Does that apply to images that represent font families?",
+      "gold_rewrite": "Are images representing font families exempt from SC 1.4.9's requirement to allow text characteristic changes?",
+      "reference_answer": "Yes, images representing font families are exempt because substituting the font family would defeat the purpose of the representation, but these images must have a text alternative.",
+      "gold_chunk_ids": [
+        "fa8ab4a10ba51def9631eccfb334e2bd_1"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG SC 1.4.9 say about images of text?"
+        },
+        {
+          "role": "assistant",
+          "content": "SC 1.4.9 requires that images of text must be presented in a way that allows their text characteristics to be changed, except for certain cases like logos or decorative images where changing text characteristics would defeat the purpose."
+        },
+        {
+          "role": "human",
+          "content": "What about that logo image with text?"
+        },
+        {
+          "role": "assistant",
+          "content": "Yes, logos containing text as images are exempt because the visual presentation is essential to the identity, so the text characteristics do not need to be changeable, but the image must have a text alternative."
+        }
+      ],
+      "conv_id": "conv_0024"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "Why is it important to have that alternative mechanism?",
+      "gold_rewrite": "Why is it important to have an alternative mechanism to motion actuation in web content?",
+      "reference_answer": "Because some users with disabilities cannot perform the necessary motions due to physical impairments or device mounting, and others may accidentally trigger functions due to tremors, so alternative input methods ensure accessibility.",
+      "gold_chunk_ids": [
+        "f3b4f1121487492a76c88cab65354492_1"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 2.5.4 say about motion actuation?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG SC 2.5.4 requires that functionality operated by device motion or user gestures must also be available by other means, and users must be able to disable motion actuation to prevent accidental triggering."
+        }
+      ],
+      "conv_id": "conv_0025"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Can users turn off that feature if they want?",
+      "gold_rewrite": "Can users disable motion actuation features in web content if they want to?",
+      "reference_answer": "Yes, users must have the ability to turn off motion actuation to prevent accidental triggering, often through application settings or operating system controls.",
+      "gold_chunk_ids": [
+        "f3b4f1121487492a76c88cab65354492_1"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 2.5.4 say about motion actuation?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG SC 2.5.4 requires that functionality operated by device motion or user gestures must also be available by other means, and users must be able to disable motion actuation to prevent accidental triggering."
+        },
+        {
+          "role": "human",
+          "content": "Why is it important to have that alternative mechanism?"
+        },
+        {
+          "role": "assistant",
+          "content": "Because some users with disabilities cannot perform the necessary motions due to physical impairments or device mounting, and others may accidentally trigger functions due to tremors, so alternative input methods ensure accessibility."
+        }
+      ],
+      "conv_id": "conv_0025"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "Why can't users just turn off that flashing?",
+      "gold_rewrite": "Why can't users turn off flashing content that could trigger seizures before it causes harm?",
+      "reference_answer": "Turning off flashing content is not a viable option because seizures can occur faster than most users could react to turn it off.",
+      "gold_chunk_ids": [
+        "cf1cde14d087ce9720c9a2395951e8b6_3"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG say about flashing content that could trigger seizures?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG SC 2.3.1 states that flashing content that flashes more than three times per second and is large and bright enough can trigger seizures and must not be allowed even for a second."
+        }
+      ],
+      "conv_id": "conv_0026"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "How is a flash defined in terms of color transitions for that?",
+      "gold_rewrite": "How does WCAG define a flash in terms of color transitions and chromaticity for seizure risk?",
+      "reference_answer": "A flash is defined as a pair of opposing transitions involving a saturated red where one transition has a red value ratio of at least 0.8 and the chromaticity difference between states is more than 0.2 in the CIE 1976 UCS diagram.",
+      "gold_chunk_ids": [
+        "cf1cde14d087ce9720c9a2395951e8b6_3"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG say about flashing content that could trigger seizures?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG SC 2.3.1 states that flashing content that flashes more than three times per second and is large and bright enough can trigger seizures and must not be allowed even for a second."
+        },
+        {
+          "role": "human",
+          "content": "Why can't users just turn off that flashing?"
+        },
+        {
+          "role": "assistant",
+          "content": "Turning off flashing content is not a viable option because seizures can occur faster than most users could react to turn it off."
+        }
+      ],
+      "conv_id": "conv_0026"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "Why is that consistency important for users with disabilities?",
+      "gold_rewrite": "Why is consistently locating help important for users with disabilities according to WCAG SC 3.2.6?",
+      "reference_answer": "Consistency helps users with disabilities avoid additional cognitive challenges by enabling them to quickly find help and complete tasks without struggling to locate support information.",
+      "gold_chunk_ids": [
+        "214c4f9f79add87cd1e7f9b0c9d66557_5"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 3.2.6 say about locating help on a website?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG SC 3.2.6 requires that help information be consistently located within a few interactions, such as in the header or via a menu, so users can quickly find assistance and complete tasks even if they face challenges."
+        }
+      ],
+      "conv_id": "conv_0027"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "What about that applies to online job applications?",
+      "gold_rewrite": "How does WCAG SC 3.2.6 apply to help features in online job application forms?",
+      "reference_answer": "In online job applications, consistently located contact information helps users who may be confused by questions, such as which identification number to enter, by enabling them to quickly get help via phone or email.",
+      "gold_chunk_ids": [
+        "214c4f9f79add87cd1e7f9b0c9d66557_5"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 3.2.6 say about locating help on a website?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG SC 3.2.6 requires that help information be consistently located within a few interactions, such as in the header or via a menu, so users can quickly find assistance and complete tasks even if they face challenges."
+        },
+        {
+          "role": "human",
+          "content": "Why is that consistency important for users with disabilities?"
+        },
+        {
+          "role": "assistant",
+          "content": "Consistency helps users with disabilities avoid additional cognitive challenges by enabling them to quickly find help and complete tasks without struggling to locate support information."
+        }
+      ],
+      "conv_id": "conv_0027"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "Why is it important to avoid images of text?",
+      "gold_rewrite": "Why is it important to avoid using images of text according to WCAG 1.4.5?",
+      "reference_answer": "It is important because people cannot alter how text looks in images, which limits accessibility for users who need to customize text presentation such as font size or color.",
+      "gold_chunk_ids": [
+        "ca072b879de0856a3ed2c520ac6d3176_0"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 1.4.5 say about using images of text?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG Success Criterion 1.4.5 requires that text should be used instead of images of text when the technology allows, so users can adjust how text is presented. Exceptions include when a particular presentation is essential, such as logotypes, or when the desired visual effect cannot be achieved with text alone."
+        }
+      ],
+      "conv_id": "conv_0028"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "What about that exception for logotypes?",
+      "gold_rewrite": "What is the exception for using images of text in the case of logotypes under WCAG 1.4.5?",
+      "reference_answer": "Logotypes, which are text that is part of a logo or brand name, are considered essential and may be presented as images of text under this criterion.",
+      "gold_chunk_ids": [
+        "ca072b879de0856a3ed2c520ac6d3176_0"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 1.4.5 say about using images of text?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG Success Criterion 1.4.5 requires that text should be used instead of images of text when the technology allows, so users can adjust how text is presented. Exceptions include when a particular presentation is essential, such as logotypes, or when the desired visual effect cannot be achieved with text alone."
+        },
+        {
+          "role": "human",
+          "content": "Why is it important to avoid images of text?"
+        },
+        {
+          "role": "assistant",
+          "content": "It is important because people cannot alter how text looks in images, which limits accessibility for users who need to customize text presentation such as font size or color."
+        }
+      ],
+      "conv_id": "conv_0028"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "How is that contrast calculated?",
+      "gold_rewrite": "How is the contrast for non-text elements calculated according to WCAG 1.4.11?",
+      "reference_answer": "Contrast is calculated using relative luminance values derived from sRGB color components, applying a formula that considers the red, green, and blue values normalized to the sRGB colorspace.",
+      "gold_chunk_ids": [
+        "e0177753a5e7b7f099ff489f9660713b_23"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What is the purpose of Success Criterion 1.4.11 regarding non-text contrast?"
+        },
+        {
+          "role": "assistant",
+          "content": "Success Criterion 1.4.11 requires sufficient contrast for non-text elements to ensure they are distinguishable, improving accessibility for users with visual impairments."
+        }
+      ],
+      "conv_id": "conv_0029"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Does that apply if colors are dithered?",
+      "gold_rewrite": "Does the contrast calculation for non-text elements in WCAG 1.4.11 apply when colors are dithered?",
+      "reference_answer": "Yes, if dithering occurs after delivery, the source color value is used; if dithering occurs at the source, the average values of the dithered colors should be used for contrast calculation.",
+      "gold_chunk_ids": [
+        "e0177753a5e7b7f099ff489f9660713b_23"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What is the purpose of Success Criterion 1.4.11 regarding non-text contrast?"
+        },
+        {
+          "role": "assistant",
+          "content": "Success Criterion 1.4.11 requires sufficient contrast for non-text elements to ensure they are distinguishable, improving accessibility for users with visual impairments."
+        },
+        {
+          "role": "human",
+          "content": "How is that contrast calculated?"
+        },
+        {
+          "role": "assistant",
+          "content": "Contrast is calculated using relative luminance values derived from sRGB color components, applying a formula that considers the red, green, and blue values normalized to the sRGB colorspace."
+        }
+      ],
+      "conv_id": "conv_0029"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "Why is it important that they have a programmatically determinable name?",
+      "gold_rewrite": "Why is it important that user interface components have a programmatically determinable name according to WCAG 4.1.2?",
+      "reference_answer": "Having a programmatically determinable name enables assistive technologies like screen readers to identify and interact with user interface components, improving accessibility for people with disabilities.",
+      "gold_chunk_ids": [
+        "6c22415c5bd8b897cfd513c0963030bc_1"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 4.1.2 require for user interface components?"
+        },
+        {
+          "role": "assistant",
+          "content": "Success Criterion 4.1.2 requires that all user interface components have a programmatically determinable name, role, and value to ensure compatibility with assistive technologies."
+        }
+      ],
+      "conv_id": "conv_0030"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "What about that focus state you mentioned?",
+      "gold_rewrite": "What is the significance of the focus state of a user interface control in WCAG 4.1.2?",
+      "reference_answer": "The focus state of a control is important because it can be programmatically determined and notifications about focus changes are sent to assistive technologies, helping users know which element is active.",
+      "gold_chunk_ids": [
+        "6c22415c5bd8b897cfd513c0963030bc_1"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 4.1.2 require for user interface components?"
+        },
+        {
+          "role": "assistant",
+          "content": "Success Criterion 4.1.2 requires that all user interface components have a programmatically determinable name, role, and value to ensure compatibility with assistive technologies."
+        },
+        {
+          "role": "human",
+          "content": "Why is it important that they have a programmatically determinable name?"
+        },
+        {
+          "role": "assistant",
+          "content": "Having a programmatically determinable name enables assistive technologies like screen readers to identify and interact with user interface components, improving accessibility for people with disabilities."
+        }
+      ],
+      "conv_id": "conv_0030"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "What about the support for these examples on mobile devices?",
+      "gold_rewrite": "How well are the ARIA button examples supported on mobile and touch devices?",
+      "reference_answer": "There may be support gaps for these ARIA button examples on some mobile and touch devices, so testing with assistive technologies is essential before production use.",
+      "gold_chunk_ids": [
+        "342f501d804409b147ba64dd2ff0e668_0"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "How does the ARIA Authoring Practices Guide illustrate the use of ARIA attributes in button examples?"
+        },
+        {
+          "role": "assistant",
+          "content": "The guide provides examples of buttons coded using ARIA 1.2 syntax, demonstrating attribute reflection via JavaScript dot notation to improve interoperability with browsers and assistive technologies."
+        }
+      ],
+      "conv_id": "conv_0031"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Does that mean the buttons might not be styled correctly everywhere?",
+      "gold_rewrite": "Do the ARIA button examples risk incorrect styling in browsers that lack ARIA attribute reflection support?",
+      "reference_answer": "Yes, if a browser does not support ARIA attribute reflection introduced in ARIA 1.2, the buttons may not be styled correctly.",
+      "gold_chunk_ids": [
+        "342f501d804409b147ba64dd2ff0e668_0"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "How does the ARIA Authoring Practices Guide illustrate the use of ARIA attributes in button examples?"
+        },
+        {
+          "role": "assistant",
+          "content": "The guide provides examples of buttons coded using ARIA 1.2 syntax, demonstrating attribute reflection via JavaScript dot notation to improve interoperability with browsers and assistive technologies."
+        },
+        {
+          "role": "human",
+          "content": "What about the support for these examples on mobile devices?"
+        },
+        {
+          "role": "assistant",
+          "content": "There may be support gaps for these ARIA button examples on some mobile and touch devices, so testing with assistive technologies is essential before production use."
+        }
+      ],
+      "conv_id": "conv_0031"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "Does that apply to the visual indicators of control states as well?",
+      "gold_rewrite": "Do the minimum 3:1 contrast requirements apply to visual indicators that show the state of controls, such as whether a component is selected or focused?",
+      "reference_answer": "Yes, any visual information necessary to indicate the state of a control, like selection or focus, must also meet the minimum 3:1 contrast ratio with adjacent colors.",
+      "gold_chunk_ids": [
+        "e0177753a5e7b7f099ff489f9660713b_1"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What are the minimum contrast requirements for non-text elements according to WCAG SC 1.4.11?"
+        },
+        {
+          "role": "assistant",
+          "content": "Non-text elements must have a minimum contrast ratio of 3:1 with adjacent colors to ensure visibility, especially for user interface components and their states, according to WCAG SC 1.4.11."
+        }
+      ],
+      "conv_id": "conv_0032"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "What about thin lines and shapes? Are there special considerations for them?",
+      "gold_rewrite": "Are there any special considerations or recommendations for thin lines and shapes in non-text elements regarding contrast requirements?",
+      "reference_answer": "Yes, due to anti-aliasing effects that can reduce the apparent contrast of thin lines and shapes, authors are encouraged to avoid very thin lines or use colors that exceed the 3:1 contrast ratio to ensure sufficient visibility.",
+      "gold_chunk_ids": [
+        "e0177753a5e7b7f099ff489f9660713b_1"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What are the minimum contrast requirements for non-text elements according to WCAG SC 1.4.11?"
+        },
+        {
+          "role": "assistant",
+          "content": "Non-text elements must have a minimum contrast ratio of 3:1 with adjacent colors to ensure visibility, especially for user interface components and their states, according to WCAG SC 1.4.11."
+        },
+        {
+          "role": "human",
+          "content": "Does that apply to the visual indicators of control states as well?"
+        },
+        {
+          "role": "assistant",
+          "content": "Yes, any visual information necessary to indicate the state of a control, like selection or focus, must also meet the minimum 3:1 contrast ratio with adjacent colors."
+        }
+      ],
+      "conv_id": "conv_0032"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "Does that mean each component needs to be identifiable on its own?",
+      "gold_rewrite": "Does the Focus Not Obscured (SC 2.4.11) guideline require each user interface component to be identifiable and settable independently?",
+      "reference_answer": "Yes, each user interface component must have a name and be independently settable to comply with SC 2.4.11.",
+      "gold_chunk_ids": [
+        "7361c4a63d7ebdfd5ca02a6b3353255d_8"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does the Focus Not Obscured (SC 2.4.11) guideline require for user interface components?"
+        },
+        {
+          "role": "assistant",
+          "content": "The Focus Not Obscured (SC 2.4.11) guideline requires that each user interface component, such as page or random access elements, must have a name and be settable independently to ensure accessibility."
+        }
+      ],
+      "conv_id": "conv_0033"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "What about that for components like 'Back to Top' buttons?",
+      "gold_rewrite": "Does the Focus Not Obscured (SC 2.4.11) guideline apply to components like 'Back to Top' buttons, requiring them to have names and be independently settable?",
+      "reference_answer": "Yes, components like 'Back to Top' buttons are considered user interface components and must have names and be independently settable according to SC 2.4.11.",
+      "gold_chunk_ids": [
+        "7361c4a63d7ebdfd5ca02a6b3353255d_8"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does the Focus Not Obscured (SC 2.4.11) guideline require for user interface components?"
+        },
+        {
+          "role": "assistant",
+          "content": "The Focus Not Obscured (SC 2.4.11) guideline requires that each user interface component, such as page or random access elements, must have a name and be settable independently to ensure accessibility."
+        },
+        {
+          "role": "human",
+          "content": "Does that mean each component needs to be identifiable on its own?"
+        },
+        {
+          "role": "assistant",
+          "content": "Yes, each user interface component must have a name and be independently settable to comply with SC 2.4.11."
+        }
+      ],
+      "conv_id": "conv_0033"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "What are common mistakes related to that?",
+      "gold_rewrite": "What are common mistakes related to meeting WCAG Success Criterion 1.3.5 regarding input purposes?",
+      "reference_answer": "A common mistake is using incorrect autocomplete attribute values, which leads to failure of Success Criterion 1.3.5.",
+      "gold_chunk_ids": [
+        "2049c7b0c76c0cb0d41ed0d5879b2f41_4"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 1.3.5 require regarding form input purposes?"
+        },
+        {
+          "role": "assistant",
+          "content": "Success Criterion 1.3.5 requires that the purpose of input fields in forms be programmatically determinable, often achieved by using correct HTML autocomplete attributes."
+        }
+      ],
+      "conv_id": "conv_0034"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Does that mean assistive technologies rely on these attributes?",
+      "gold_rewrite": "Do assistive technologies rely on HTML autocomplete attributes to identify input purposes as required by WCAG 1.3.5?",
+      "reference_answer": "Yes, assistive technologies use these attributes to provide appropriate functionality and alternative presentations for users with disabilities.",
+      "gold_chunk_ids": [
+        "2049c7b0c76c0cb0d41ed0d5879b2f41_4"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 1.3.5 require regarding form input purposes?"
+        },
+        {
+          "role": "assistant",
+          "content": "Success Criterion 1.3.5 requires that the purpose of input fields in forms be programmatically determinable, often achieved by using correct HTML autocomplete attributes."
+        },
+        {
+          "role": "human",
+          "content": "What are common mistakes related to that?"
+        },
+        {
+          "role": "assistant",
+          "content": "A common mistake is using incorrect autocomplete attribute values, which leads to failure of Success Criterion 1.3.5."
+        }
+      ],
+      "conv_id": "conv_0034"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "What about that role attribute? How does it help assistive technologies?",
+      "gold_rewrite": "How does the aria-haspopup role attribute on menu buttons help assistive technologies identify them?",
+      "reference_answer": "The aria-haspopup=\"true\" attribute on a button indicates it opens a menu, allowing assistive technologies like screen readers to identify the button as a menu button, even though ARIA does not define a specific menubutton role.",
+      "gold_chunk_ids": [
+        "cdb13cfc4310ef14603ae79c5854dccd_2"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "How does keyboard navigation work for menu buttons according to accessibility standards?"
+        },
+        {
+          "role": "assistant",
+          "content": "Keyboard navigation for menu buttons includes using keys like Down Arrow or Up Arrow to open the menu and move focus to menu items, Space or Enter to activate items, and Escape to close the menu and return focus to the button."
+        }
+      ],
+      "conv_id": "conv_0035"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Does that apply to the menu items themselves? How do users move between them?",
+      "gold_rewrite": "How do keyboard users navigate between menu items within an accessible menu?",
+      "reference_answer": "Users can move focus between menu items using Up Arrow and Down Arrow keys, Home and End keys to jump to the first or last item, and typing letters to jump to items starting with those characters.",
+      "gold_chunk_ids": [
+        "cdb13cfc4310ef14603ae79c5854dccd_2"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "How does keyboard navigation work for menu buttons according to accessibility standards?"
+        },
+        {
+          "role": "assistant",
+          "content": "Keyboard navigation for menu buttons includes using keys like Down Arrow or Up Arrow to open the menu and move focus to menu items, Space or Enter to activate items, and Escape to close the menu and return focus to the button."
+        },
+        {
+          "role": "human",
+          "content": "What about that role attribute? How does it help assistive technologies?"
+        },
+        {
+          "role": "assistant",
+          "content": "The aria-haspopup=\"true\" attribute on a button indicates it opens a menu, allowing assistive technologies like screen readers to identify the button as a menu button, even though ARIA does not define a specific menubutton role."
+        }
+      ],
+      "conv_id": "conv_0035"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "What are common failures related to that?",
+      "gold_rewrite": "What are common failures related to WCAG Success Criterion 4.1.2 for user interface components?",
+      "reference_answer": "Common failures include using script to make div or span controls without roles, custom controls not using accessibility APIs properly, missing accessible names, and not updating text alternatives when content changes.",
+      "gold_chunk_ids": [
+        "f1d90ded6f2c147e5d3369bb91cbc9dd_3"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 4.1.2 require for user interface components?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG Success Criterion 4.1.2 requires that user interface components have programmatically determinable names, roles, and values to expose their state to assistive technologies."
+        }
+      ],
+      "conv_id": "conv_0036"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Does that include providing accessible names for multi-part form fields?",
+      "gold_rewrite": "Does WCAG Success Criterion 4.1.2 require providing accessible names for each part of multi-part form fields like US telephone numbers?",
+      "reference_answer": "Yes, WCAG SC 4.1.2 requires providing accessible names for each part of multi-part form fields such as US telephone numbers to ensure proper accessibility.",
+      "gold_chunk_ids": [
+        "f1d90ded6f2c147e5d3369bb91cbc9dd_3"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 4.1.2 require for user interface components?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG Success Criterion 4.1.2 requires that user interface components have programmatically determinable names, roles, and values to expose their state to assistive technologies."
+        },
+        {
+          "role": "human",
+          "content": "What are common failures related to that?"
+        },
+        {
+          "role": "assistant",
+          "content": "Common failures include using script to make div or span controls without roles, custom controls not using accessibility APIs properly, missing accessible names, and not updating text alternatives when content changes."
+        }
+      ],
+      "conv_id": "conv_0036"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "Does that role setup require any additional properties for the menu?",
+      "gold_rewrite": "Does the menu role require any additional ARIA roles, states, or properties when used with a button?",
+      "reference_answer": "Yes, additional roles, states, and properties needed for the menu element are described in the Menu and Menubar Pattern.",
+      "gold_chunk_ids": [
+        "a027f912032a10ced74e08ea3cd28393_1"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What ARIA roles should be used for a button that activates a menu?"
+        },
+        {
+          "role": "assistant",
+          "content": "The button should have the role 'button' and the menu it activates should have the role 'menu'. The button can also have an aria-controls attribute referring to the menu element."
+        }
+      ],
+      "conv_id": "conv_0037"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Who can I contact to suggest improvements for these ARIA practices?",
+      "gold_rewrite": "Who should I contact to share ideas or suggestions about ARIA menu and button accessibility practices?",
+      "reference_answer": "You can share your ideas, suggestions, or comments via e-mail to the publicly-archived list public-aria-practices@w3.org or via GitHub.",
+      "gold_chunk_ids": [
+        "a027f912032a10ced74e08ea3cd28393_1"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What ARIA roles should be used for a button that activates a menu?"
+        },
+        {
+          "role": "assistant",
+          "content": "The button should have the role 'button' and the menu it activates should have the role 'menu'. The button can also have an aria-controls attribute referring to the menu element."
+        },
+        {
+          "role": "human",
+          "content": "Does that role setup require any additional properties for the menu?"
+        },
+        {
+          "role": "assistant",
+          "content": "Yes, additional roles, states, and properties needed for the menu element are described in the Menu and Menubar Pattern."
+        }
+      ],
+      "conv_id": "conv_0037"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "How does it affect the way user agents present content?",
+      "gold_rewrite": "How does WCAG SC 1.4.10 affect the way user agents present content?",
+      "reference_answer": "It means user agents, such as web browsers and assistive technologies, must present content through viewports that respect the CSS pixel sizing to ensure proper reflow and accessibility.",
+      "gold_chunk_ids": [
+        "6a4f3fb056c3274adfdab8e5aae2c42f_18"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 1.4.10 Reflow require regarding CSS pixels?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG SC 1.4.10 requires that operating systems ensure a CSS pixel is set as closely as possible to the CSS Values and Units Module Level 3 reference pixel, which considers the physical dimensions of the display and assumed viewing distance."
+        }
+      ],
+      "conv_id": "conv_0038"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Does that include nested viewports as well?",
+      "gold_rewrite": "Does WCAG SC 1.4.10's requirement for user agents presenting content include nested viewports?",
+      "reference_answer": "Yes, the user agent may present content through one or more viewports, including nested frames, which are considered viewports under this criterion.",
+      "gold_chunk_ids": [
+        "6a4f3fb056c3274adfdab8e5aae2c42f_18"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 1.4.10 Reflow require regarding CSS pixels?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG SC 1.4.10 requires that operating systems ensure a CSS pixel is set as closely as possible to the CSS Values and Units Module Level 3 reference pixel, which considers the physical dimensions of the display and assumed viewing distance."
+        },
+        {
+          "role": "human",
+          "content": "How does it affect the way user agents present content?"
+        },
+        {
+          "role": "assistant",
+          "content": "It means user agents, such as web browsers and assistive technologies, must present content through viewports that respect the CSS pixel sizing to ensure proper reflow and accessibility."
+        }
+      ],
+      "conv_id": "conv_0038"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "What about that when color is used within images?",
+      "gold_rewrite": "What does WCAG SC 1.4.1 say about the use of color within images to convey information?",
+      "reference_answer": "When color is used within images to convey information, WCAG SC 1.4.1 requires that the information must also be available through other means such as patterns or text, as described in techniques G111 and G14.",
+      "gold_chunk_ids": [
+        "193b3db4e66863e5f6499c04b3af207e_4"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 1.4.1 say about the use of color to convey information?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG SC 1.4.1 requires that information conveyed by color differences must also be available without relying on color alone, such as through text cues or other visual indicators."
+        }
+      ],
+      "conv_id": "conv_0039"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Does that include links and form controls?",
+      "gold_rewrite": "Does WCAG SC 1.4.1 require that links and form controls not rely solely on color to be identified?",
+      "reference_answer": "Yes, WCAG SC 1.4.1 requires that links and form controls must not rely only on color to convey information; for example, links should be visually evident without color and form controls should include text cues as per techniques G205 and G183.",
+      "gold_chunk_ids": [
+        "193b3db4e66863e5f6499c04b3af207e_4"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 1.4.1 say about the use of color to convey information?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG SC 1.4.1 requires that information conveyed by color differences must also be available without relying on color alone, such as through text cues or other visual indicators."
+        },
+        {
+          "role": "human",
+          "content": "What about that when color is used within images?"
+        },
+        {
+          "role": "assistant",
+          "content": "When color is used within images to convey information, WCAG SC 1.4.1 requires that the information must also be available through other means such as patterns or text, as described in techniques G111 and G14."
+        }
+      ],
+      "conv_id": "conv_0039"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "How does it update when the user presses arrow keys inside that widget?",
+      "gold_rewrite": "How does the aria-activedescendant attribute update when the user presses arrow keys inside a composite widget?",
+      "reference_answer": "When the user presses a navigation key like an arrow key within the widget, the value of aria-activedescendant on the container changes to refer to the newly active element, the visual focus indicator moves accordingly, and the active element is scrolled into view if necessary.",
+      "gold_chunk_ids": [
+        "bd7f550297588bb305db0f45ba9f0ec1_9"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What is the role of aria-activedescendant in keyboard navigation for composite widgets?"
+        },
+        {
+          "role": "assistant",
+          "content": "The aria-activedescendant attribute identifies the active element within a composite widget when the container receives focus, allowing assistive technologies to report which element is active as the user navigates with the keyboard."
+        }
+      ],
+      "conv_id": "conv_0040"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Does that mean the referenced element must be a child of the container?",
+      "gold_rewrite": "Does the element referenced by aria-activedescendant have to be a DOM descendant of the focused container element?",
+      "reference_answer": "The referenced element must meet one of three DOM relationship conditions: it can be a descendant of the focused element, or included via aria-owns, or related through aria-controls with specific roles, ensuring proper accessibility relationships.",
+      "gold_chunk_ids": [
+        "bd7f550297588bb305db0f45ba9f0ec1_9"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "How does it update when the user presses arrow keys inside that widget?"
+        },
+        {
+          "role": "assistant",
+          "content": "When the user presses a navigation key like an arrow key within the widget, the value of aria-activedescendant on the container changes to refer to the newly active element, the visual focus indicator moves accordingly, and the active element is scrolled into view if necessary."
+        }
+      ],
+      "conv_id": "conv_0040"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "How does that help speech synthesizers?",
+      "gold_rewrite": "How does marking changes in language help speech synthesizers pronounce text correctly?",
+      "reference_answer": "Speech synthesizers that support multiple languages can switch pronunciation rules to the appropriate language when changes are marked, preventing mispronunciation of foreign words or phrases.",
+      "gold_chunk_ids": [
+        "6a34c10de6ea6adbbcbfec6a63551ac2_3"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "Why is it important to mark changes in language within a text for accessibility?"
+        },
+        {
+          "role": "assistant",
+          "content": "Marking changes in language is important because it allows assistive technologies like braille translation software and speech synthesizers to correctly interpret and pronounce text in different languages, improving accessibility for users with disabilities."
+        }
+      ],
+      "conv_id": "conv_0041"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "What about users who can't translate languages themselves?",
+      "gold_rewrite": "How does marking language changes benefit users who cannot translate languages themselves?",
+      "reference_answer": "Marking language changes can assist future technologies to provide machine translations and dictionary definitions, helping users who cannot translate languages themselves understand unfamiliar terms.",
+      "gold_chunk_ids": [
+        "6a34c10de6ea6adbbcbfec6a63551ac2_3"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "Why is it important to mark changes in language within a text for accessibility?"
+        },
+        {
+          "role": "assistant",
+          "content": "Marking changes in language is important because it allows assistive technologies like braille translation software and speech synthesizers to correctly interpret and pronounce text in different languages, improving accessibility for users with disabilities."
+        },
+        {
+          "role": "human",
+          "content": "How does that help speech synthesizers?"
+        },
+        {
+          "role": "assistant",
+          "content": "Speech synthesizers that support multiple languages can switch pronunciation rules to the appropriate language when changes are marked, preventing mispronunciation of foreign words or phrases."
+        }
+      ],
+      "conv_id": "conv_0041"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "How does that work with press-and-hold actions?",
+      "gold_rewrite": "How does pointer cancellation work with press-and-hold actions according to WCAG SC 2.5.2?",
+      "reference_answer": "For press-and-hold actions, the down-event triggers a behavior like showing a popup, and the up-event reverses it by hiding the popup, effectively cancelling the operation.",
+      "gold_chunk_ids": [
+        "6c401cb0414bcc28e1fd6dde214180da_2"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 2.5.2 say about pointer cancellation?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG SC 2.5.2 requires that complex pointer actions provide a way to abort or undo the action, such as a confirmation dialog or undo button, or by allowing the user to cancel the action before completion."
+        }
+      ],
+      "conv_id": "conv_0042"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Does that apply to keyboard emulation too?",
+      "gold_rewrite": "Does WCAG SC 2.5.2's pointer cancellation requirement apply to keyboard emulation actions?",
+      "reference_answer": "No, completing the function on the down-event is permitted when essential, such as keyboard emulation where keys activate on the down-event; undo is not required but beneficial.",
+      "gold_chunk_ids": [
+        "6c401cb0414bcc28e1fd6dde214180da_2"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 2.5.2 say about pointer cancellation?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG SC 2.5.2 requires that complex pointer actions provide a way to abort or undo the action, such as a confirmation dialog or undo button, or by allowing the user to cancel the action before completion."
+        },
+        {
+          "role": "human",
+          "content": "How does that work with press-and-hold actions?"
+        },
+        {
+          "role": "assistant",
+          "content": "For press-and-hold actions, the down-event triggers a behavior like showing a popup, and the up-event reverses it by hiding the popup, effectively cancelling the operation."
+        }
+      ],
+      "conv_id": "conv_0042"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "Does that apply to cells that are sometimes editable and sometimes not?",
+      "gold_rewrite": "Are aria-readonly attributes used on cells that may have editing capabilities disabled in certain conditions within a treegrid?",
+      "reference_answer": "Yes, aria-readonly is set to true on cells where editing is disabled under certain conditions, while if all cells are non-editable, aria-readonly may be set on the treegrid element instead.",
+      "gold_chunk_ids": [
+        "a37c3567c1def0f26885407c071ed39c_6"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What ARIA attributes are used to indicate sorting and editing capabilities in a treegrid?"
+        },
+        {
+          "role": "assistant",
+          "content": "ARIA attributes such as aria-sort are set on header cells to indicate sorting, and aria-readonly is used on cells or the treegrid element to indicate disabled editing capabilities."
+        }
+      ],
+      "conv_id": "conv_0043"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "What about when rows or columns are hidden or dynamically loaded?",
+      "gold_rewrite": "How are ARIA properties like aria-colcount, aria-rowcount, aria-colindex, and aria-rowindex used when rows or columns are hidden or dynamically loaded in a treegrid?",
+      "reference_answer": "When rows or columns are hidden or dynamically loaded, aria-colcount or aria-rowcount indicate total columns or rows, and aria-colindex or aria-rowindex indicate the position of a cell within a row or column.",
+      "gold_chunk_ids": [
+        "a37c3567c1def0f26885407c071ed39c_6"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What ARIA attributes are used to indicate sorting and editing capabilities in a treegrid?"
+        },
+        {
+          "role": "assistant",
+          "content": "ARIA attributes such as aria-sort are set on header cells to indicate sorting, and aria-readonly is used on cells or the treegrid element to indicate disabled editing capabilities."
+        },
+        {
+          "role": "human",
+          "content": "Does that apply to cells that are sometimes editable and sometimes not?"
+        },
+        {
+          "role": "assistant",
+          "content": "Yes, aria-readonly is set to true on cells where editing is disabled under certain conditions, while if all cells are non-editable, aria-readonly may be set on the treegrid element instead."
+        }
+      ],
+      "conv_id": "conv_0043"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "Does that mean the focus indicator has to appear around the entire component or just parts of it?",
+      "gold_rewrite": "Does WCAG 2.4.13 require the focus indicator to appear around the entire user interface component or only around subcomponents?",
+      "reference_answer": "The focus indicator must appear around the subcomponent that has focus, such as a tab item, and does not need to be around the entire component, as long as it meets size and contrast requirements.",
+      "gold_chunk_ids": [
+        "a47f2f9ce758eed2f8f216d4233dc705_11"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 2.4.13 require for focus indicators?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG 2.4.13 requires that focus indicators must be of sufficient size and contrast to pass the sufficient area calculation, ensuring they are clearly visible around user interface components."
+        }
+      ],
+      "conv_id": "conv_0044"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "What about large editing regions that aren't typical UI components?",
+      "gold_rewrite": "How does WCAG 2.4.13 apply to large editing regions that are not perceived as single user interface components?",
+      "reference_answer": "Large editing regions that are not perceived as single controls are not covered by this success criterion, but they still need to provide an insertion point or caret indicator to meet WCAG 2.4.7 Focus Visible.",
+      "gold_chunk_ids": [
+        "a47f2f9ce758eed2f8f216d4233dc705_11"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 2.4.13 require for focus indicators?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG 2.4.13 requires that focus indicators must be of sufficient size and contrast to pass the sufficient area calculation, ensuring they are clearly visible around user interface components."
+        },
+        {
+          "role": "human",
+          "content": "Does that mean the focus indicator has to appear around the entire component or just parts of it?"
+        },
+        {
+          "role": "assistant",
+          "content": "The focus indicator must appear around the subcomponent that has focus, such as a tab item, and does not need to be around the entire component, as long as it meets size and contrast requirements."
+        }
+      ],
+      "conv_id": "conv_0044"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "What about keyboard navigation for that?",
+      "gold_rewrite": "How does the browser ensure keyboard focus is perceivable on the active tab for users relying on high contrast settings?",
+      "reference_answer": "The 2 pixel border on the left and right sides of the active tab also helps users perceive keyboard focus when navigating with the keyboard.",
+      "gold_chunk_ids": [
+        "91561f85e09c14c38490f470c0fe2e69_2"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "How does the browser ensure that the active tab is distinguishable for users relying on high contrast settings?"
+        },
+        {
+          "role": "assistant",
+          "content": "The active tab has a 2 pixel border on its left and right sides to help users relying on high contrast settings distinguish it from other tabs and perceive keyboard focus."
+        }
+      ],
+      "conv_id": "conv_0045"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Does that apply to all tabs or just the active one?",
+      "gold_rewrite": "Is the 2 pixel border applied only to the active tab or to all tabs to indicate focus and selection?",
+      "reference_answer": "The 2 pixel border is applied only to the active tab to distinguish it from other tabs and indicate keyboard focus.",
+      "gold_chunk_ids": [
+        "91561f85e09c14c38490f470c0fe2e69_2"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "How does the browser ensure that the active tab is distinguishable for users relying on high contrast settings?"
+        },
+        {
+          "role": "assistant",
+          "content": "The active tab has a 2 pixel border on its left and right sides to help users relying on high contrast settings distinguish it from other tabs and perceive keyboard focus."
+        },
+        {
+          "role": "human",
+          "content": "What about keyboard navigation for that?"
+        },
+        {
+          "role": "assistant",
+          "content": "The 2 pixel border on the left and right sides of the active tab also helps users perceive keyboard focus when navigating with the keyboard."
+        }
+      ],
+      "conv_id": "conv_0045"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "What are some techniques to achieve that?",
+      "gold_rewrite": "What are some techniques to ensure that users do not have to scroll horizontally to read text on a full-screen window according to Success Criterion 1.4.8?",
+      "reference_answer": "Techniques include using liquid layouts, relative measurements like percentages, named font sizes, em units for font sizes, and percentage values in CSS for container sizes to allow text to scale and reflow properly.",
+      "gold_chunk_ids": [
+        "40a24f752b2e8c51c3974aa582003e14_6"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does Success Criterion 1.4.8 require regarding horizontal scrolling?"
+        },
+        {
+          "role": "assistant",
+          "content": "Success Criterion 1.4.8 requires that users should not have to scroll horizontally to read a line of text on a full-screen window, ensuring text reflows properly as the viewing window is narrowed."
+        }
+      ],
+      "conv_id": "conv_0046"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Does that mean justified text is a problem?",
+      "gold_rewrite": "Does using justified text violate Success Criterion 1.4.8 regarding horizontal scrolling and visual presentation?",
+      "reference_answer": "Yes, using justified text is considered a failure of Success Criterion 1.4.8 because it can interfere with proper text reflow and readability.",
+      "gold_chunk_ids": [
+        "40a24f752b2e8c51c3974aa582003e14_6"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does Success Criterion 1.4.8 require regarding horizontal scrolling?"
+        },
+        {
+          "role": "assistant",
+          "content": "Success Criterion 1.4.8 requires that users should not have to scroll horizontally to read a line of text on a full-screen window, ensuring text reflows properly as the viewing window is narrowed."
+        },
+        {
+          "role": "human",
+          "content": "What are some techniques to achieve that?"
+        },
+        {
+          "role": "assistant",
+          "content": "Techniques include using liquid layouts, relative measurements like percentages, named font sizes, em units for font sizes, and percentage values in CSS for container sizes to allow text to scale and reflow properly."
+        }
+      ],
+      "conv_id": "conv_0046"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "Does that mean the focus order has to match the visual layout exactly?",
+      "gold_rewrite": "Does WCAG Success Criterion 2.4.3 require that the focus order must match the visual layout of the web page exactly?",
+      "reference_answer": "No, the focus order does not need to follow the visual layout exactly as long as the order is logical and preserves the hierarchy and relationships implied by the visual presentation.",
+      "gold_chunk_ids": [
+        "fea65e50816768c1dd97ce814563703f_1"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 2.4.3 say about focus order?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG Success Criterion 2.4.3 requires that the focus order on a web page must allow users to navigate focusable elements in a logical order that preserves the meaning or operation of the page, even if it does not follow the visual layout exactly."
+        }
+      ],
+      "conv_id": "conv_0047"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "What about users who rely on screen readers? How does that affect the focus order?",
+      "gold_rewrite": "How should focus order be designed to accommodate screen reader users according to WCAG Success Criterion 2.4.3?",
+      "reference_answer": "Focus order should be designed so that it makes sense both to screen reader users, who interact with the programmatically determined reading order, and to sighted keyboard users, ensuring it does not jump around randomly and preserves meaning and operation.",
+      "gold_chunk_ids": [
+        "fea65e50816768c1dd97ce814563703f_1"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 2.4.3 say about focus order?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG Success Criterion 2.4.3 requires that the focus order on a web page must allow users to navigate focusable elements in a logical order that preserves the meaning or operation of the page, even if it does not follow the visual layout exactly."
+        },
+        {
+          "role": "human",
+          "content": "Does that mean the focus order has to match the visual layout exactly?"
+        },
+        {
+          "role": "assistant",
+          "content": "No, the focus order does not need to follow the visual layout exactly as long as the order is logical and preserves the hierarchy and relationships implied by the visual presentation."
+        }
+      ],
+      "conv_id": "conv_0047"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "Why is it important that it keeps focus in the listbox when using those shortcuts?",
+      "gold_rewrite": "Why is it important to keep focus in the listbox when using keyboard shortcuts for toolbar buttons?",
+      "reference_answer": "Keeping focus in the listbox allows screen reader users to hear the new position or next option after an action, providing confirmation and enabling efficient repeated commands.",
+      "gold_chunk_ids": [
+        "bd7f550297588bb305db0f45ba9f0ec1_13"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "How should keyboard shortcuts behave to improve navigation efficiency for screen reader users?"
+        },
+        {
+          "role": "assistant",
+          "content": "Keyboard shortcuts should activate an element without moving focus when the function's context contains the focus, allowing screen reader users to hear confirmation and perform multiple commands efficiently, such as keeping focus in a listbox when using toolbar shortcuts."
+        }
+      ],
+      "conv_id": "conv_0048"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "What about when the shortcut is for a button that opens a menu?",
+      "gold_rewrite": "How should keyboard shortcuts behave when assigned to a button that opens a menu or dialog?",
+      "reference_answer": "When a shortcut is assigned to a button that opens a menu or dialog, it should move focus and activate the element since the function's context is the same as the target.",
+      "gold_chunk_ids": [
+        "bd7f550297588bb305db0f45ba9f0ec1_13"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "How should keyboard shortcuts behave to improve navigation efficiency for screen reader users?"
+        },
+        {
+          "role": "assistant",
+          "content": "Keyboard shortcuts should activate an element without moving focus when the function's context contains the focus, allowing screen reader users to hear confirmation and perform multiple commands efficiently, such as keeping focus in a listbox when using toolbar shortcuts."
+        },
+        {
+          "role": "human",
+          "content": "Why is it important that it keeps focus in the listbox when using those shortcuts?"
+        },
+        {
+          "role": "assistant",
+          "content": "Keeping focus in the listbox allows screen reader users to hear the new position or next option after an action, providing confirmation and enabling efficient repeated commands."
+        }
+      ],
+      "conv_id": "conv_0048"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "Does that mean native HTML form validation is sufficient for meeting this criterion?",
+      "gold_rewrite": "Is native HTML client-side form validation sufficient to meet WCAG Success Criterion 3.3.1 for error identification?",
+      "reference_answer": "Native HTML form validation generally meets the requirements of SC 3.3.1 by presenting error messages and focusing on the first error field, but it has several disadvantages such as generic messages and limited error exposure.",
+      "gold_chunk_ids": [
+        "2d431aaed4cdf266ab6a0ce5a6ecdbf3_2"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 3.3.1 require regarding error identification in web forms?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG SC 3.3.1 requires that errors in web forms be presented to users in text or a text alternative to ensure accessibility."
+        }
+      ],
+      "conv_id": "conv_0049"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "What about the error messages themselves? Are they always helpful?",
+      "gold_rewrite": "Are the error messages generated by native HTML form validation always sufficiently helpful and specific to users?",
+      "reference_answer": "The default HTML validation error messages are generally quite generic and may not provide sufficiently helpful or specific suggestions to users, which can affect accessibility.",
+      "gold_chunk_ids": [
+        "2d431aaed4cdf266ab6a0ce5a6ecdbf3_2"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 3.3.1 require regarding error identification in web forms?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG SC 3.3.1 requires that errors in web forms be presented to users in text or a text alternative to ensure accessibility."
+        },
+        {
+          "role": "human",
+          "content": "Does that mean native HTML form validation is sufficient for meeting this criterion?"
+        },
+        {
+          "role": "assistant",
+          "content": "Native HTML form validation generally meets the requirements of SC 3.3.1 by presenting error messages and focusing on the first error field, but it has several disadvantages such as generic messages and limited error exposure."
+        }
+      ],
+      "conv_id": "conv_0049"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "What about that pie chart example? Why did it fail?",
+      "gold_rewrite": "Why did the pie chart example fail the non-text contrast criterion in WCAG SC 1.4.11?",
+      "reference_answer": "The pie chart failed because the contrast between the slices was less than the required 3:1 ratio, making it difficult to discern the edges of the slices which convey essential information.",
+      "gold_chunk_ids": [
+        "e0177753a5e7b7f099ff489f9660713b_18"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 1.4.11 say about non-text contrast?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG SC 1.4.11 requires that graphical objects have a minimum contrast ratio of 3:1 against adjacent colors to ensure they are distinguishable, such as borders around inputs or lines in graphs."
+        }
+      ],
+      "conv_id": "conv_0050"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Does that mean adding borders is a good way to fix it?",
+      "gold_rewrite": "Is adding borders around graphical objects an effective method to meet the non-text contrast requirements of WCAG SC 1.4.11?",
+      "reference_answer": "Yes, adding contrasting borders around graphical objects is one effective technique to achieve the required 3:1 contrast ratio and improve distinguishability.",
+      "gold_chunk_ids": [
+        "e0177753a5e7b7f099ff489f9660713b_18"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 1.4.11 say about non-text contrast?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG SC 1.4.11 requires that graphical objects have a minimum contrast ratio of 3:1 against adjacent colors to ensure they are distinguishable, such as borders around inputs or lines in graphs."
+        },
+        {
+          "role": "human",
+          "content": "What about that pie chart example? Why did it fail?"
+        },
+        {
+          "role": "assistant",
+          "content": "The pie chart failed because the contrast between the slices was less than the required 3:1 ratio, making it difficult to discern the edges of the slices which convey essential information."
+        }
+      ],
+      "conv_id": "conv_0050"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "What about the support for these examples on mobile devices?",
+      "gold_rewrite": "How well are the ARIA button examples supported on mobile and touch devices?",
+      "reference_answer": "There may be support gaps for these ARIA button examples on some mobile and touch devices, so testing with assistive technologies is essential before production use.",
+      "gold_chunk_ids": [
+        "342f501d804409b147ba64dd2ff0e668_0"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "How does the ARIA Authoring Practices Guide illustrate the use of ARIA attributes in button examples?"
+        },
+        {
+          "role": "assistant",
+          "content": "The guide provides examples of buttons coded using ARIA 1.2 syntax, demonstrating attribute reflection via JavaScript dot notation to improve interoperability with browsers and assistive technologies."
+        }
+      ],
+      "conv_id": "conv_0051"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Does that mean the buttons might not be styled correctly everywhere?",
+      "gold_rewrite": "Do the ARIA button examples risk incorrect styling in browsers that lack ARIA attribute reflection support?",
+      "reference_answer": "Yes, in browsers that do not support ARIA attribute reflection introduced in ARIA 1.2, the buttons may not be styled correctly.",
+      "gold_chunk_ids": [
+        "342f501d804409b147ba64dd2ff0e668_0"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "How does the ARIA Authoring Practices Guide illustrate the use of ARIA attributes in button examples?"
+        },
+        {
+          "role": "assistant",
+          "content": "The guide provides examples of buttons coded using ARIA 1.2 syntax, demonstrating attribute reflection via JavaScript dot notation to improve interoperability with browsers and assistive technologies."
+        },
+        {
+          "role": "human",
+          "content": "What about the support for these examples on mobile devices?"
+        },
+        {
+          "role": "assistant",
+          "content": "There may be support gaps for these ARIA button examples on some mobile and touch devices, so testing with assistive technologies is essential before production use."
+        }
+      ],
+      "conv_id": "conv_0051"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "Why does it need to be operable by other means?",
+      "gold_rewrite": "Why does WCAG SC 2.5.4 require that motion actuation functionality be operable by other means?",
+      "reference_answer": "Because some users with disabilities cannot perform the necessary motions due to device mounting or motor impairments, so alternative mechanisms ensure accessibility.",
+      "gold_chunk_ids": [
+        "f3b4f1121487492a76c88cab65354492_1"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 2.5.4 say about motion actuation?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG SC 2.5.4 requires that functionality operated by device motion or user gestures must also be operable by other means, and users must be able to disable motion actuation to prevent accidental triggering."
+        }
+      ],
+      "conv_id": "conv_0052"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Can users turn that off if it causes problems?",
+      "gold_rewrite": "Can users disable motion actuation features if they cause accidental triggering or problems?",
+      "reference_answer": "Yes, users must have the ability to turn off motion actuation to prevent accidental triggering, often via application settings or operating system controls.",
+      "gold_chunk_ids": [
+        "f3b4f1121487492a76c88cab65354492_1"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 2.5.4 say about motion actuation?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG SC 2.5.4 requires that functionality operated by device motion or user gestures must also be operable by other means, and users must be able to disable motion actuation to prevent accidental triggering."
+        },
+        {
+          "role": "human",
+          "content": "Why does it need to be operable by other means?"
+        },
+        {
+          "role": "assistant",
+          "content": "Because some users with disabilities cannot perform the necessary motions due to device mounting or motor impairments, so alternative mechanisms ensure accessibility."
+        }
+      ],
+      "conv_id": "conv_0052"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "What about touch support on those browsers?",
+      "gold_rewrite": "What is the current state of touch support for ARIA features on mobile browsers?",
+      "reference_answer": "While some examples include features that enhance mobile and touch support, there is no standardized approach for providing touch interactions that work across mobile browsers, and more guidance is planned for future releases.",
+      "gold_chunk_ids": [
+        "2ea41a861ca1b15ec81c64e88b745b64_2"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "Are all ARIA features supported on mobile browsers?"
+        },
+        {
+          "role": "assistant",
+          "content": "No, some ARIA features are not supported in any mobile browser, and there is no standardized approach for touch interactions across mobile browsers yet."
+        }
+      ],
+      "conv_id": "conv_0053"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Is there any plan to improve that?",
+      "gold_rewrite": "Are there plans to provide more guidance or improvements for touch and mobile support of ARIA features?",
+      "reference_answer": "Yes, more guidance about touch and mobile support is planned for future releases of the guide.",
+      "gold_chunk_ids": [
+        "2ea41a861ca1b15ec81c64e88b745b64_2"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "Are all ARIA features supported on mobile browsers?"
+        },
+        {
+          "role": "assistant",
+          "content": "No, some ARIA features are not supported in any mobile browser, and there is no standardized approach for touch interactions across mobile browsers yet."
+        },
+        {
+          "role": "human",
+          "content": "What about touch support on those browsers?"
+        },
+        {
+          "role": "assistant",
+          "content": "While some examples include features that enhance mobile and touch support, there is no standardized approach for providing touch interactions that work across mobile browsers, and more guidance is planned for future releases."
+        }
+      ],
+      "conv_id": "conv_0053"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "What about that group role? How does it help users?",
+      "gold_rewrite": "How does using the group role to present multiple switches help assistive technology users?",
+      "reference_answer": "The group role helps assistive technology users understand that the switches belong to a labeled set, improving comprehension of the controls as a related group.",
+      "gold_chunk_ids": [
+        "045c20087f4685d767a67d8a79855e5d_0"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "How does the example implement the switch pattern for accessibility?"
+        },
+        {
+          "role": "assistant",
+          "content": "The example implements the switch pattern using an HTML button as the switch element and an SVG element to visually render the switch states, with the switches grouped using the group role and labeled by a heading."
+        }
+      ],
+      "conv_id": "conv_0054"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Does it also provide any text for the switch states?",
+      "gold_rewrite": "Does the example provide text equivalents for the switch states to aid users with visual or cognitive disabilities?",
+      "reference_answer": "Yes, the example displays a text equivalent of the switch state (on or off) adjacent to the switch to help users with visual or cognitive disabilities understand the current state.",
+      "gold_chunk_ids": [
+        "045c20087f4685d767a67d8a79855e5d_0"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "How does the example implement the switch pattern for accessibility?"
+        },
+        {
+          "role": "assistant",
+          "content": "The example implements the switch pattern using an HTML button as the switch element and an SVG element to visually render the switch states, with the switches grouped using the group role and labeled by a heading."
+        },
+        {
+          "role": "human",
+          "content": "What about that group role? How does it help users?"
+        },
+        {
+          "role": "assistant",
+          "content": "The group role helps assistive technology users understand that the switches belong to a labeled set, improving comprehension of the controls as a related group."
+        }
+      ],
+      "conv_id": "conv_0054"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "Does that mean help can be missing on some pages without violating the criterion?",
+      "gold_rewrite": "Does WCAG SC 3.2.6 allow help mechanisms to be absent on some pages within a set without constituting a violation?",
+      "reference_answer": "Yes, the absence of a help mechanism on certain pages within a set does not constitute a violation of SC 3.2.6, as the criterion only applies when help is provided.",
+      "gold_chunk_ids": [
+        "0f99b3ea35f13dc74931a3032cfd8f4a_2"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 3.2.6 say about help mechanisms on web pages?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG SC 3.2.6 requires that when a help mechanism is provided across a set of web pages, it must be located consistently on those pages. However, it does not require authors to provide help or access to help, only that if help is present, its location is consistent."
+        }
+      ],
+      "conv_id": "conv_0055"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "What about if the user changes the zoom or orientation? Does that affect the help location?",
+      "gold_rewrite": "According to WCAG SC 3.2.6, can the location of help mechanisms change if the user changes the zoom level or orientation of the page?",
+      "reference_answer": "Yes, SC 3.2.6 allows the location of help mechanisms to change in response to user-initiated changes such as zoom level or orientation, as the criterion concerns consistency across pages displayed in the same page variation.",
+      "gold_chunk_ids": [
+        "0f99b3ea35f13dc74931a3032cfd8f4a_2"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 3.2.6 say about help mechanisms on web pages?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG SC 3.2.6 requires that when a help mechanism is provided across a set of web pages, it must be located consistently on those pages. However, it does not require authors to provide help or access to help, only that if help is present, its location is consistent."
+        },
+        {
+          "role": "human",
+          "content": "Does that mean help can be missing on some pages without violating the criterion?"
+        },
+        {
+          "role": "assistant",
+          "content": "Yes, the absence of a help mechanism on certain pages within a set does not constitute a violation of SC 3.2.6, as the criterion only applies when help is provided."
+        }
+      ],
+      "conv_id": "conv_0055"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "What about that exception for path-dependent input?",
+      "gold_rewrite": "What is the exception in WCAG SC 2.1.1 regarding keyboard accessibility for functions that depend on path-dependent input?",
+      "reference_answer": "The exception allows that functions requiring input dependent on the path of the user's movement, such as freehand drawing or watercolor painting, are not required to be operable via keyboard because they cannot reasonably be controlled that way.",
+      "gold_chunk_ids": [
+        "aa154ed0c9d8b337c39d9bd5b378fe25_1"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 2.1.1 say about keyboard accessibility?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG SC 2.1.1 requires that all functionality of web content be operable through a keyboard interface without requiring specific timings for individual keystrokes, except where the function depends on the path of the user's movement rather than just endpoints."
+        }
+      ],
+      "conv_id": "conv_0056"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Does that mean using MouseKeys doesn't meet the criterion?",
+      "gold_rewrite": "Does using MouseKeys satisfy the keyboard accessibility requirements of WCAG SC 2.1.1?",
+      "reference_answer": "No, MouseKeys does not satisfy SC 2.1.1 because it acts as a mouse equivalent rather than a true keyboard equivalent, and the criterion requires keyboard operability without relying on mouse emulation.",
+      "gold_chunk_ids": [
+        "aa154ed0c9d8b337c39d9bd5b378fe25_1"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 2.1.1 say about keyboard accessibility?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG SC 2.1.1 requires that all functionality of web content be operable through a keyboard interface without requiring specific timings for individual keystrokes, except where the function depends on the path of the user's movement rather than just endpoints."
+        },
+        {
+          "role": "human",
+          "content": "What about that exception for path-dependent input?"
+        },
+        {
+          "role": "assistant",
+          "content": "The exception allows that functions requiring input dependent on the path of the user's movement, such as freehand drawing or watercolor painting, are not required to be operable via keyboard because they cannot reasonably be controlled that way."
+        }
+      ],
+      "conv_id": "conv_0056"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "Why is that important for users with cognitive disabilities?",
+      "gold_rewrite": "Why is it important for users with cognitive disabilities that the purpose of form inputs can be programmatically determined?",
+      "reference_answer": "It is important because some users with cognitive disabilities may not understand the input's purpose from the label alone, so programmatically identifying the input purpose helps them fill out forms more easily.",
+      "gold_chunk_ids": [
+        "57dd25a4255d2545246d6ca473ee05d0_0"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 1.3.5 require for form inputs?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG Success Criterion 1.3.5 requires that the purpose of each form input field collecting user information can be programmatically determined, so user agents and assistive technologies can present this purpose to users."
+        }
+      ],
+      "conv_id": "conv_0057"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Does that mean using input types like email or password is enough?",
+      "gold_rewrite": "Does using input types such as email or password fully satisfy the requirement to identify the input purpose under WCAG 1.3.5?",
+      "reference_answer": "No, input types like email or password only broadly specify the type of input but do not clarify the specific purpose of the input field, which is necessary to meet SC 1.3.5.",
+      "gold_chunk_ids": [
+        "57dd25a4255d2545246d6ca473ee05d0_0"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What does WCAG Success Criterion 1.3.5 require for form inputs?"
+        },
+        {
+          "role": "assistant",
+          "content": "WCAG Success Criterion 1.3.5 requires that the purpose of each form input field collecting user information can be programmatically determined, so user agents and assistive technologies can present this purpose to users."
+        },
+        {
+          "role": "human",
+          "content": "Why is that important for users with cognitive disabilities?"
+        },
+        {
+          "role": "assistant",
+          "content": "It is important because some users with cognitive disabilities may not understand the input's purpose from the label alone, so programmatically identifying the input purpose helps them fill out forms more easily."
+        }
+      ],
+      "conv_id": "conv_0057"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "Is there a way to report issues directly on their platform?",
+      "gold_rewrite": "Is there a way to report issues directly on the W3C ARIA practices GitHub platform?",
+      "reference_answer": "Yes, you can report issues directly by creating a new GitHub issue on their repository.",
+      "gold_chunk_ids": [
+        "5e35a4cf36b1352be5d0b1ddbc8d6ce5_5"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "How can I provide feedback or comments about W3C ARIA practices?"
+        },
+        {
+          "role": "assistant",
+          "content": "You can provide feedback or comments via e-mail to the publicly-archived list public-aria-practices@w3.org or via GitHub."
+        }
+      ],
+      "conv_id": "conv_0058"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Where can I find the latest updates about their accessibility standards?",
+      "gold_rewrite": "Where can I find the latest updates about W3C Web Accessibility Initiative's accessibility standards?",
+      "reference_answer": "The latest updates can be found on the W3C Web Accessibility Initiative website, which includes news, resources, and contact information.",
+      "gold_chunk_ids": [
+        "5e35a4cf36b1352be5d0b1ddbc8d6ce5_5"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "How can I provide feedback or comments about W3C ARIA practices?"
+        },
+        {
+          "role": "assistant",
+          "content": "You can provide feedback or comments via e-mail to the publicly-archived list public-aria-practices@w3.org or via GitHub."
+        },
+        {
+          "role": "human",
+          "content": "Is there a way to report issues directly on their platform?"
+        },
+        {
+          "role": "assistant",
+          "content": "Yes, you can report issues directly by creating a new GitHub issue on their repository."
+        }
+      ],
+      "conv_id": "conv_0058"
+    },
+    {
+      "turn_index": 1,
+      "type": "follow_up",
+      "question": "How does it improve the readability of text and images?",
+      "gold_rewrite": "How do screen magnifiers improve the readability of text and images for users with disabilities?",
+      "reference_answer": "Screen magnifiers improve readability by allowing users to change text font, size, spacing, color, and synchronize text with speech, enhancing visual readability for people with visual, perceptual, and physical print disabilities.",
+      "gold_chunk_ids": [
+        "fbe1ddc1ac93508c4886108086d21ff2_4"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What are some examples of assistive technologies used to help people with disabilities access web content?"
+        },
+        {
+          "role": "assistant",
+          "content": "Examples of assistive technologies include screen magnifiers, screen readers, text-to-speech software, speech recognition software, alternative keyboards, and alternative pointing devices, each designed to assist users with specific disabilities."
+        }
+      ],
+      "conv_id": "conv_0059"
+    },
+    {
+      "turn_index": 2,
+      "type": "follow_up",
+      "question": "Does that label always appear to all users?",
+      "gold_rewrite": "Does the label text used to identify components within web content always appear to all users?",
+      "reference_answer": "A label is presented to all users to identify a component within web content, whereas the name may be hidden and only exposed by assistive technology; in many cases, the name and label are the same.",
+      "gold_chunk_ids": [
+        "fbe1ddc1ac93508c4886108086d21ff2_4"
+      ],
+      "history": [
+        {
+          "role": "human",
+          "content": "What are some examples of assistive technologies used to help people with disabilities access web content?"
+        },
+        {
+          "role": "assistant",
+          "content": "Examples of assistive technologies include screen magnifiers, screen readers, text-to-speech software, speech recognition software, alternative keyboards, and alternative pointing devices, each designed to assist users with specific disabilities."
+        },
+        {
+          "role": "human",
+          "content": "How does it improve the readability of text and images?"
+        },
+        {
+          "role": "assistant",
+          "content": "Screen magnifiers improve readability by allowing users to change text font, size, spacing, color, and synchronize text with speech, enhancing visual readability for people with visual, perceptual, and physical print disabilities."
+        }
+      ],
+      "conv_id": "conv_0059"
+    }
+  ]
+}

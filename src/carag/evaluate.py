@@ -142,12 +142,26 @@ def run_ragas_on_turn(
     embeddings,
 ) -> dict[str, float]:
     """Run RAGAS faithfulness, context_precision, context_recall on one turn."""
+    import warnings
     try:
-        from ragas import evaluate as ragas_evaluate
-        from ragas.dataset_schema import SingleTurnSample, EvaluationDataset
-        from ragas.metrics import Faithfulness, LLMContextPrecisionWithReference, LLMContextRecall
-        from ragas.llms import LangchainLLMWrapper
-        from ragas.embeddings import LangchainEmbeddingsWrapper
+        import asyncio
+        try:
+            loop = asyncio.get_event_loop()
+            if loop.is_closed():
+                asyncio.set_event_loop(asyncio.new_event_loop())
+        except RuntimeError:
+            asyncio.set_event_loop(asyncio.new_event_loop())
+
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            from ragas import evaluate as ragas_evaluate
+            from ragas.dataset_schema import SingleTurnSample, EvaluationDataset
+            from ragas.metrics import Faithfulness, LLMContextPrecisionWithReference, LLMContextRecall
+            from ragas.llms import LangchainLLMWrapper
+            from ragas.embeddings import LangchainEmbeddingsWrapper
+
+        ragas_llm = LangchainLLMWrapper(llm)
+        ragas_emb = LangchainEmbeddingsWrapper(embeddings)
 
         sample = SingleTurnSample(
             user_input=question,
@@ -157,21 +171,28 @@ def run_ragas_on_turn(
         )
         dataset = EvaluationDataset(samples=[sample])
 
-        ragas_llm = LangchainLLMWrapper(llm)
-        ragas_emb = LangchainEmbeddingsWrapper(embeddings)
-
         metrics = [
             Faithfulness(llm=ragas_llm),
             LLMContextPrecisionWithReference(llm=ragas_llm),
             LLMContextRecall(llm=ragas_llm),
         ]
 
-        result = ragas_evaluate(dataset=dataset, metrics=metrics)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            result = ragas_evaluate(dataset=dataset, metrics=metrics)
+
         df = result.to_pandas()
+
+        def _get(cols):
+            for c in cols:
+                if c in df.columns:
+                    return float(df[c].iloc[0])
+            return float("nan")
+
         return {
-            "faithfulness": float(df["faithfulness"].iloc[0]) if "faithfulness" in df else float("nan"),
-            "context_precision": float(df["llm_context_precision_with_reference"].iloc[0]) if "llm_context_precision_with_reference" in df else float("nan"),
-            "context_recall": float(df["context_recall"].iloc[0]) if "context_recall" in df else float("nan"),
+            "faithfulness": _get(["faithfulness"]),
+            "context_precision": _get(["llm_context_precision_with_reference", "context_precision_with_reference"]),
+            "context_recall": _get(["context_recall"]),
         }
     except Exception as e:
         print(f"  [warn] RAGAS failed: {e}")
