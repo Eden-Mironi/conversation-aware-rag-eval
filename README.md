@@ -1,8 +1,6 @@
 # Conversation-aware RAG Evaluation
 
-> **Results will be filled in after the full evaluation run (Phase 4–5).**
-
-[![CI](https://github.com/edenmironi/conversation-aware-rag-eval/actions/workflows/ci.yml/badge.svg)](https://github.com/edenmironi/conversation-aware-rag-eval/actions/workflows/ci.yml)
+[![CI](https://github.com/Eden-Mironi/conversation-aware-rag-eval/actions/workflows/ci.yml/badge.svg)](https://github.com/Eden-Mironi/conversation-aware-rag-eval/actions/workflows/ci.yml)
 
 A multi-turn RAG assistant for web accessibility standards, built to compare six query strategies — from a simple baseline to query rewriting, HyDE, multi-query fusion, and summary memory — using RAGAS metrics, retrieval hit rate, paired bootstrap confidence intervals, and Holm-corrected significance tests. Every experiment is tracked in MLflow on Databricks.
 
@@ -20,7 +18,7 @@ graph TD
     subgraph Local / Docker
         C -->|deltalake / delta-rs| D[FAISS index\ntext-embedding-3-small]
         D --> E[RAG Pipeline\nS0–S5 strategies]
-        E -->|LangChain + AzureChatOpenAI| F[Generated answer]
+        E -->|LangChain + Azure AI Foundry\ngpt-4.1-mini| F[Generated answer]
         F --> G[RAGAS evaluation\nfaithfulness · precision · recall]
         G -->|MLflow| H[Experiment tracking\nDatabricks managed MLflow]
     end
@@ -40,18 +38,20 @@ graph TD
 
 ## Results
 
-*(Fill in after `make eval-full` and `make stats`)*
+Evaluated on 120 follow-up turns across 60 conversations (W3C accessibility corpus). All strategies vs. S0 baseline; Holm-corrected paired bootstrap significance test at α=0.05.
 
 | Strategy | Faithfulness | Context Precision | Context Recall | Hit Rate |
-|----------|-------------|-------------------|----------------|----------|
-| S0 (baseline) | — | — | — | — |
-| S1 | — | — | — | — |
-| S2 | — | — | — | — |
-| S3 | — | — | — | — |
-| S4 | — | — | — | — |
-| S5 | — | — | — | — |
+|----------|:-----------:|:-----------------:|:--------------:|:--------:|
+| S0 — baseline | 0.809 | 0.715 | 0.801 | 0.267 |
+| S1 — naive concatenation | **0.862** | **0.926** | 0.919 | 0.550 |
+| S2 — standalone rewrite | 0.843 | 0.915 | 0.926 | 0.575 |
+| S3 — rewrite + HyDE | 0.832 | 0.923 | 0.859 | 0.492 |
+| S4 — rewrite + multi-query | 0.853 | 0.909 | 0.925 | **0.583** |
+| S5 — best + summary memory | 0.846 | 0.918 | **0.933** | 0.575 |
 
-**Winner:** *(to be determined)*
+**Winner: S1** — 4 metrics significantly better than baseline after Holm correction (Δ hit_rate = +0.28, 95% CI [+0.18, +0.39], p < 0.001). S5 uses S1 as its retrieval backbone.
+
+![Comparison plot](docs/results/comparison_plot.png)
 
 ---
 
@@ -73,7 +73,7 @@ graph TD
 - **Source:** W3C WCAG 2.2, Understanding WCAG 2.2, WAI-ARIA Authoring Practices Guide
 - **Licence:** W3C Document License — reproduction with attribution permitted
 - **Corpus size:** ~300–1,000 pages of text, ~500-token chunks
-- **Eval conversations:** *(fill in after Phase 2)* verified follow-up turns across conversations
+- **Eval conversations:** 60 conversations, 120 verified follow-up turns
 - **Human verification:** Eden Mironi Olstein reviewed every turn using the annotation tool (`src/carag/review_tool.py`). Each turn was checked for: (1) the follow-up genuinely needing prior context; (2) the reference answer being supported by the listed chunks; (3) the gold rewrite being self-contained.
 
 ---
