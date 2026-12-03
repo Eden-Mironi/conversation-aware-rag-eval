@@ -44,8 +44,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Create placeholder data dirs
         run: |
-          mkdir -p data/delta_export data/faiss_index data/raw eval_data/draft
-          touch data/delta_export/.keep data/faiss_index/.keep eval_data/.keep
+          mkdir -p data/faiss_index data/raw eval_data/draft
+          touch data/faiss_index/.keep eval_data/draft/.keep
       - name: Build Docker image
         run: docker build -t carag:ci .
 
@@ -80,11 +80,14 @@ jobs:
           path: .llm_cache
           key: llm-cache-${{ hashFiles('eval_data/conversations.jsonl') }}
           restore-keys: llm-cache-
+      - name: Restore FAISS index cache
+        uses: actions/cache@v4
+        with:
+          path: data/faiss_index
+          key: faiss-index-${{ hashFiles('data/delta_export/silver_chunks.csv') }}
       - name: Run smoke evaluation
-        run: make eval-smoke
-        env:
-          FAITHFULNESS_THRESHOLD: "0.5"
+        run: python -m carag.evaluate --mode smoke --ci --force
       - name: Check faithfulness gate
         run: |
-          python -m carag.evaluate --mode smoke --ci \
+          python -m carag.evaluate --mode smoke --ci --force \
             --faithfulness-threshold 0.5

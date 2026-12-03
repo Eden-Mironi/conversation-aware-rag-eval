@@ -18,7 +18,8 @@ build/
 
 # Data and artifacts (large files; committed selectively)
 data/raw/
-data/delta_export/
+data/delta_export/*
+!data/delta_export/silver_chunks.csv
 data/faiss_index/
 .llm_cache/
 
